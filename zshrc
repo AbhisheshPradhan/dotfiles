@@ -3,7 +3,8 @@
 #  Source of truth: ~/dotfiles/zshrc (symlinked to ~/.zshrc by install.sh)
 #
 #  Tools: fzf · zoxide · ripgrep (rg) · bat
-#  Custom functions: f · fd · fgrep · fk  (see section 6)
+#  Keys: Ctrl+F (files) · Ctrl+G (folders) · Ctrl+R (history)
+#  Commands: z · fgrep · fk
 # =============================================================================
 
 
@@ -91,46 +92,50 @@ fi
 
 
 # -----------------------------------------------------------------------------
-# 5. fzf configuration
+# 5. fzf: look and feel, and the lists we search
 # -----------------------------------------------------------------------------
-# File list: ripgrep is fast, respects .gitignore, includes dotfiles, and
-# skips .git/.
-export FZF_DEFAULT_COMMAND="rg --files --hidden --follow --glob '!.git'"
-
-# Defaults that apply to every fzf call. The bat preview is not set here,
-# because Ctrl+R (history) and fk (processes) are not files and would get a
-# useless empty preview pane.
+# Defaults for every fzf list. Ctrl+/ shows or hides the preview pane.
 export FZF_DEFAULT_OPTS="--height=60% --layout=reverse --border --info=inline \
 --bind 'ctrl-/:toggle-preview'"
 
-# Split-screen preview: file list on the left, syntax-highlighted file on the
-# right. Shared by Ctrl+T, f and fd. Toggle the pane with Ctrl+/.
+# Places not worth searching: tool caches, the trash, dependency folders,
+# and macOS's huge ~/Library (the leading / means "only at the top level").
+_RG_SKIP=(
+  --glob '!.git' --glob '!node_modules' --glob '!.cache'
+  --glob '!.npm' --glob '!.Trash' --glob '!/Library'
+)
+
+# Every file under the current folder (respects .gitignore).
+_list_files() {
+  rg --files --hidden --follow "${_RG_SKIP[@]}" 2>/dev/null
+}
+
+# Every folder under the current folder (skips hidden ones and node_modules).
+_list_folders() {
+  find . -mindepth 1 \( -name '.*' -o -name node_modules -o -path ./Library \) -prune \
+         -o -type d -print 2>/dev/null | cut -c3-
+}
+
+# Previews: syntax-highlighted file on the right, or a folder's contents.
 if [[ -n $_BAT_CMD ]]; then
-  _FZF_FILE_PREVIEW="$_BAT_CMD --color=always --style=numbers,changes --line-range=:500 {}"
+  _FILE_PREVIEW="$_BAT_CMD --color=always --style=numbers --line-range=:500 {}"
 else
-  _FZF_FILE_PREVIEW="head -500 {}"
+  _FILE_PREVIEW="head -500 {}"
 fi
-_FZF_PREVIEW_WINDOW="right,60%,border-left"
+if (( IS_MAC )); then
+  _FOLDER_PREVIEW="ls -G {}"
+else
+  _FOLDER_PREVIEW="ls --color=always {}"
+fi
+_PREVIEW_WINDOW="right,60%,border-left"
 
-# Ctrl+T: paste the selected file path(s) onto the command line
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_CTRL_T_OPTS="--preview '$_FZF_FILE_PREVIEW' --preview-window '$_FZF_PREVIEW_WINDOW'"
-
-# Ctrl+R: search shell history. Press ? to see a long command in full.
+# Ctrl+R: press ? to see a long command in full.
 export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window 'down,3,hidden,wrap' \
 --bind '?:toggle-preview'"
 
-# Alt+C (Option+C): cd into a subdirectory, with a preview of its contents
-if command -v tree >/dev/null 2>&1; then
-  export FZF_ALT_C_OPTS="--preview 'tree -C -L 2 {} | head -200'"
-elif (( IS_MAC )); then
-  export FZF_ALT_C_OPTS="--preview 'ls -laG {} | head -200'"
-else
-  export FZF_ALT_C_OPTS="--preview 'ls -la --color=always {} | head -200'"
-fi
-
-# Load the key bindings (Ctrl+T, Ctrl+R, Alt+C) and ** tab completion.
-# fzf 0.48+ provides `fzf --zsh`. Older distro packages ship separate files.
+# Load fzf's Ctrl+R history search (fzf 0.48+ has `fzf --zsh`; older versions
+# ship separate files). fzf also binds Ctrl+T and Alt+C; we give those keys
+# back to zsh's defaults below so there's only one way to do each thing.
 if command -v fzf >/dev/null 2>&1; then
   if fzf --zsh >/dev/null 2>&1; then
     source <(fzf --zsh)
@@ -150,86 +155,145 @@ if command -v fzf >/dev/null 2>&1; then
     done
     unset _dir
   fi
-
-  # Ctrl+F: same file finder as Ctrl+T ("F" for find).
-  (( $+widgets[fzf-file-widget] )) && bindkey '^F' fzf-file-widget
-
-  # macOS: unless the terminal is set to "Use Option as Meta key",
-  # Option+C types "ç". Bind that character to the cd widget too.
-  if (( IS_MAC )) && (( $+widgets[fzf-cd-widget] )); then
-    bindkey 'ç' fzf-cd-widget
-  fi
+  bindkey '^T' transpose-chars
+  bindkey '\ec' capitalize-word
 fi
 
 
 # -----------------------------------------------------------------------------
-# 6. Custom fuzzy functions
+# 6. Ctrl+F (files) and Ctrl+G (folders)
+#
+#    On an empty prompt they OPEN what you pick.
+#    Partway through a command (e.g. `cp `) they PASTE its path instead.
+#    When opening, the real command (cd, bat, vim, code, open) is typed out
+#    and run for you, so it also lands in your history.
 # -----------------------------------------------------------------------------
-# These names shadow two existing commands:
-#   fd    -> the `fd` (fd-find) tool, if you install it later. Use `command fd`.
-#   fgrep -> the legacy `grep -F`. Use `grep -F` (or `command fgrep`).
-unalias f fd fgrep fk 2>/dev/null
-
-# f [query]: fuzzy-find a file (with preview) and open it in the default app
-f() {
-  local file
-  file=$(fzf --query="$*" --select-1 --exit-0 \
-             --preview "$_FZF_FILE_PREVIEW" \
-             --preview-window "$_FZF_PREVIEW_WINDOW") || return
-  [[ -n $file ]] && open "$file"
+# Files that open in an app (Preview, etc.) rather than in the terminal.
+_opens_in_app() {
+  [[ ${1:e:l} == (png|jpg|jpeg|gif|webp|heic|bmp|tif|tiff|svg|ico|pdf|mp4|mov|mp3|wav|m4a|doc|docx|xls|xlsx|ppt|pptx|key|pages|numbers|zip|dmg) ]]
 }
 
-# fd [query]: fuzzy-find a file and cd into its parent directory
-fd() {
-  local file
-  file=$(fzf --query="$*" --select-1 --exit-0 \
-             --preview "$_FZF_FILE_PREVIEW" \
-             --preview-window "$_FZF_PREVIEW_WINDOW") || return
-  [[ -n $file ]] && cd -- "${file:h}"
-}
+# Ctrl+F: find a file
+_pick_file() {
+  local out key file dir
 
-# fgrep <pattern> [path...]: ripgrep for text, fuzzy-filter the matches with a
-# preview that highlights the matching line. Enter reads the file right here
-# in the terminal; Ctrl+E edits it in vim ($EDITOR if set) at that line;
-# Ctrl+O opens it in VS Code at that line.
+  if [[ -n $BUFFER ]]; then
+    file=$(_list_files | fzf --header 'Enter: paste path · Esc: cancel' \
+             --preview "$_FILE_PREVIEW" --preview-window "$_PREVIEW_WINDOW")
+    [[ -n $file ]] && LBUFFER+="${(q)file} "
+    zle reset-prompt
+    return
+  fi
+
+  out=$(_list_files | fzf --expect=ctrl-e,ctrl-o,ctrl-g \
+          --header 'Enter: open · Ctrl+E: vim · Ctrl+O: VS Code · Ctrl+G: go to its folder' \
+          --preview "$_FILE_PREVIEW" --preview-window "$_PREVIEW_WINDOW")
+  key=${out%%$'\n'*}         # which key was pressed (empty = Enter)
+  file=${out#*$'\n'}         # the file that was picked
+  if [[ -z $out || -z $file ]]; then
+    zle reset-prompt
+    return
+  fi
+
+  dir=${file:h}
+  case $key in
+    ctrl-e) BUFFER="${EDITOR:-vim} ${(q)file}" ;;
+    ctrl-o) BUFFER="code ${(q)file}" ;;
+    ctrl-g) BUFFER="cd ${(q)dir}" ;;
+    *)
+      if _opens_in_app "$file"; then
+        BUFFER="open ${(q)file}"
+      else
+        BUFFER="${_BAT_CMD:-less} ${(q)file}"
+      fi
+      ;;
+  esac
+  zle accept-line
+}
+zle -N _pick_file
+bindkey '^F' _pick_file
+
+# Ctrl+G: find a folder
+_pick_folder() {
+  local out key dir
+
+  if [[ -n $BUFFER ]]; then
+    dir=$(_list_folders | fzf --header 'Enter: paste path · Esc: cancel' \
+            --preview "$_FOLDER_PREVIEW" --preview-window "$_PREVIEW_WINDOW")
+    [[ -n $dir ]] && LBUFFER+="${(q)dir} "
+    zle reset-prompt
+    return
+  fi
+
+  out=$(_list_folders | fzf --expect=ctrl-o \
+          --header 'Enter: go there · Ctrl+O: open in VS Code · Esc: cancel' \
+          --preview "$_FOLDER_PREVIEW" --preview-window "$_PREVIEW_WINDOW")
+  key=${out%%$'\n'*}
+  dir=${out#*$'\n'}
+  if [[ -z $out || -z $dir ]]; then
+    zle reset-prompt
+    return
+  fi
+
+  case $key in
+    ctrl-o) BUFFER="code ${(q)dir}" ;;
+    *)      BUFFER="cd ${(q)dir}" ;;
+  esac
+  zle accept-line
+}
+zle -N _pick_folder
+bindkey '^G' _pick_folder
+
+
+# -----------------------------------------------------------------------------
+# 7. Commands: fgrep and fk
+# -----------------------------------------------------------------------------
+# fgrep shadows the old `grep -F` command. Use `grep -F` for that.
+unalias fgrep fk 2>/dev/null
+
+# fgrep <text> [folder...]: search inside files.
+#   Enter  read the file here, at the match (q to come back to the list)
+#   Ctrl+E edit in vim at the match        Ctrl+O open in VS Code at the match
+#   Ctrl+G go to the file's folder
 fgrep() {
   if (( $# == 0 )); then
-    print -u2 "usage: fgrep <pattern> [path...]"
+    print -u2 "usage: fgrep <text> [folder...]"
     return 1
   fi
 
-  local preview
+  # {1} is the file and {2} the line number ("path/to/file:42:matched text").
+  local preview view
   if [[ -n $_BAT_CMD ]]; then
     preview="$_BAT_CMD --color=always --style=numbers --highlight-line {2} -- {1}"
+    view="$_BAT_CMD --color=always --style=numbers --highlight-line {2} -- {1} | less -R +{2}g -j.3 > /dev/tty"
   else
     preview="cat -n -- {1}"
+    view="less -N +{2}g -j.3 -- {1} > /dev/tty"
   fi
 
-  # Enter: read the whole file in the terminal, scrolled to the matching line.
-  # Press q to come back to the list.
-  local view
-  if [[ -n $_BAT_CMD ]]; then
-    view="$_BAT_CMD --color=always --style=numbers --highlight-line {2} -- {1} | less -R +{2}g -j.3"
-  else
-    view="less -N +{2}g -j.3 -- {1}"
-  fi
+  local out
+  out=$(rg --line-number --no-heading --color=always --smart-case \
+           --hidden "${_RG_SKIP[@]}" -- "$@" |
+        fzf --ansi --delimiter=: --expect=ctrl-g \
+            --header 'Enter: view · Ctrl+E: vim · Ctrl+O: VS Code · Ctrl+G: go to its folder' \
+            --preview "$preview" \
+            --preview-window "$_PREVIEW_WINDOW,+{2}+3/3,~3" \
+            --bind "enter:execute($view)" \
+            --bind 'ctrl-e:execute(${EDITOR:-vim} +{2} {1} < /dev/tty > /dev/tty)' \
+            --bind 'ctrl-o:execute-silent(code -g {1}:{2})')
 
-  # Each result line looks like "path/to/file:42:matched text",
-  # so {1} is the file and {2} is the line number.
-  rg --line-number --no-heading --color=always --smart-case \
-     --hidden --glob '!.git' -- "$@" |
-  fzf --ansi --delimiter=: \
-      --header 'Enter: view · Ctrl+E: edit in vim · Ctrl+O: VS Code · Esc: quit' \
-      --preview "$preview" \
-      --preview-window "$_FZF_PREVIEW_WINDOW,+{2}+3/3,~3" \
-      --bind "enter:execute($view)" \
-      --bind 'ctrl-e:execute(${EDITOR:-vim} +{2} {1})' \
-      --bind 'ctrl-o:execute-silent(code -g {1}:{2})'
+  # Ctrl+G: go to the folder of the highlighted match.
+  if [[ ${out%%$'\n'*} == ctrl-g ]]; then
+    local hit file
+    hit=$(print -r -- "${out#*$'\n'}" | sed $'s/\x1b\\[[0-9;]*[mK]//g')
+    file=${hit%%:*}
+    cd -- "${file:h}"
+  fi
   return 0
 }
 
-# fk [query]: fuzzy-find running process(es) and force-kill them (SIGKILL).
-# Press Tab to select several. You are asked to confirm before anything is killed.
+# fk [name]: find running program(s) and force-quit them (kill -9).
+# Tab selects several. You're always asked y/N first.
 fk() {
   local pids
   pids=$(ps -eo pid,user,%cpu,%mem,command |
@@ -252,17 +316,18 @@ fk() {
 }
 
 
-
 # -----------------------------------------------------------------------------
-# 7. Machine-specific overrides (not tracked in git)
+# 8. Machine-specific settings (not in git): paths, keys, prompt
 # -----------------------------------------------------------------------------
 [[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 
 
 # -----------------------------------------------------------------------------
-# 8. zoxide: provides `z <dir>` and `zi` (interactive, via fzf)
-#    zoxide's docs say to run this last.
+# 9. zoxide: `z <part of a folder name>` jumps to folders you've visited.
+#    zoxide's docs say to run this last. We drop its `zi` to keep things simple.
 # -----------------------------------------------------------------------------
 if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init zsh)"
+  unfunction zi 2>/dev/null
+  unalias zi 2>/dev/null
 fi

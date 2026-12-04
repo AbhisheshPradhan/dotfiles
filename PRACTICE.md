@@ -1,28 +1,18 @@
 # Terminal practice
 
-Pick **one** line each hour. Each one takes about 10 seconds.
-Do it on real work, not dummy files.
+Pick **one** line each hour and do it on real work. Each takes about 10 seconds.
 
-## Moving around
-- [ ] `z` + part of a project name: jump to it from anywhere
-- [ ] `zi`: pick a folder from the list of places you've been
-- [ ] `z -`: jump back to the folder you were just in
-- [ ] **Option+C** from `~`: dive into a folder 3+ levels deep
-
-## Finding files
-- [ ] `f`: open a PDF or image without touching Finder
-- [ ] `fd`: find a file and jump into the folder it's in
-- [ ] `code ` + **Ctrl+F**: open one file in VS Code
-- [ ] `z myproject && code .`: open a project in one line
-
-## Searching inside files
-- [ ] `fgrep name`: find where a function is defined. **Enter** to read, **q** to go back
-- [ ] `fgrep` → **Ctrl+O**: open the match in VS Code at that line
-- [ ] `fgrep` → **Ctrl+E**: edit the match in vim (`:wq` save, `:q!` quit)
-
-## History & processes
-- [ ] **Ctrl+R**: find a command you ran earlier and re-run it
-- [ ] **Ctrl+R** + `git`: re-run a recent git command
+- [ ] **Ctrl+F** → **Enter**: read a code file without leaving the terminal
+- [ ] **Ctrl+F** → **Enter** on an image or PDF: it opens in Preview
+- [ ] **Ctrl+F** → **Ctrl+O**: open a file in VS Code
+- [ ] **Ctrl+F** → **Ctrl+E**: fix something in vim (`i` type · `Esc` · `:wq` save)
+- [ ] **Ctrl+F** → **Ctrl+G**: jump to the folder a file lives in
+- [ ] `cp ` then **Ctrl+F**: paste a file's path into a command
+- [ ] **Ctrl+G** → **Enter**: from `~`, go into a folder 3+ levels deep
+- [ ] **Ctrl+G** → **Ctrl+O**: open a whole project in VS Code
+- [ ] `z` + part of a name: jump to a project from anywhere
+- [ ] `fgrep name`: find where a function is defined
+- [ ] **Ctrl+R**: re-run a command you used earlier today
 - [ ] `sleep 1000 &` then `fk sleep`: practise force-quitting
 
 ---
@@ -31,14 +21,24 @@ Do it on real work, not dummy files.
 
 | Keys / command | Does |
 |---|---|
-| **Ctrl+R** | Search command history |
-| **Ctrl+F** / **Ctrl+T** | Pick a file, paste its name into the command |
-| **Option+C** | Pick a subfolder and go into it |
-| `z name` | Jump to a folder you've visited |
-| `zi` | Pick from folders you've visited |
-| `f` | Find a file → open in its normal app |
-| `fd` | Find a file → go to its folder |
-| `fgrep text` | Search inside files (Enter view · Ctrl+E vim · Ctrl+O VS Code) |
-| `fk` | Find a program → force-quit it |
+| **Ctrl+F** | Find a file |
+| **Ctrl+G** | Find a folder |
+| **Ctrl+R** | Re-run an old command |
+| `z name` | Jump to a folder you've used before |
+| `fgrep text` | Search inside files |
+| `fk` | Force-quit a stuck program |
 
-In any list: type to filter · arrow keys to move · **Enter** to pick · **Esc** to cancel · **Ctrl+/** to show or hide the preview.
+**Empty prompt:** Ctrl+F / Ctrl+G *open* what you pick.
+**Partway through a command** (`cp `, `mv `, `code `…): they *paste the path*.
+
+**Inside a list**
+
+| Key | Does |
+|---|---|
+| **Enter** | Open: read the file here (images/PDFs → Preview), or go into the folder |
+| **Ctrl+E** | Edit in vim |
+| **Ctrl+O** | Open in VS Code |
+| **Ctrl+G** | Go to the file's folder |
+| **Esc** | Cancel |
+
+Type to filter · arrow keys to move · **Ctrl+/** shows or hides the preview.
