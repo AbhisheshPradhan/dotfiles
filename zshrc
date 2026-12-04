@@ -58,8 +58,6 @@ setopt INTERACTIVE_COMMENTS   # allow # comments at the prompt
 # Emacs keymap. Without it, zsh switches to vi mode when $EDITOR is vim.
 bindkey -e
 
-autoload -Uz compinit && compinit
-
 
 # -----------------------------------------------------------------------------
 # 4. OS-specific glue: `open`, and bat vs. batcat
@@ -157,6 +155,9 @@ if command -v fzf >/dev/null 2>&1; then
   fi
   bindkey '^T' transpose-chars
   bindkey '\ec' capitalize-word
+  # fzf also takes over Tab. Give Tab back to plain zsh completion
+  # (names in the current folder only, the way it was before).
+  bindkey '^I' expand-or-complete
 fi
 
 
@@ -185,8 +186,8 @@ _pick_file() {
     return
   fi
 
-  out=$(_list_files | fzf --expect=ctrl-e,ctrl-o,ctrl-g \
-          --header 'Enter: open · Ctrl+E: vim · Ctrl+O: VS Code · Ctrl+G: go to its folder' \
+  out=$(_list_files | fzf --expect=ctrl-e,ctrl-g \
+          --header 'Enter: open · Ctrl+E: vim · Ctrl+G: go to its folder' \
           --preview "$_FILE_PREVIEW" --preview-window "$_PREVIEW_WINDOW")
   key=${out%%$'\n'*}         # which key was pressed (empty = Enter)
   file=${out#*$'\n'}         # the file that was picked
@@ -198,7 +199,6 @@ _pick_file() {
   dir=${file:h}
   case $key in
     ctrl-e) BUFFER="${EDITOR:-vim} ${(q)file}" ;;
-    ctrl-o) BUFFER="code ${(q)file}" ;;
     ctrl-g) BUFFER="cd ${(q)dir}" ;;
     *)
       if _opens_in_app "$file"; then
@@ -215,7 +215,7 @@ bindkey '^F' _pick_file
 
 # Ctrl+G: find a folder
 _pick_folder() {
-  local out key dir
+  local dir
 
   if [[ -n $BUFFER ]]; then
     dir=$(_list_folders | fzf --header 'Enter: paste path · Esc: cancel' \
@@ -225,20 +225,14 @@ _pick_folder() {
     return
   fi
 
-  out=$(_list_folders | fzf --expect=ctrl-o \
-          --header 'Enter: go there · Ctrl+O: open in VS Code · Esc: cancel' \
+  dir=$(_list_folders | fzf --header 'Enter: go there · Esc: cancel' \
           --preview "$_FOLDER_PREVIEW" --preview-window "$_PREVIEW_WINDOW")
-  key=${out%%$'\n'*}
-  dir=${out#*$'\n'}
-  if [[ -z $out || -z $dir ]]; then
+  if [[ -z $dir ]]; then
     zle reset-prompt
     return
   fi
 
-  case $key in
-    ctrl-o) BUFFER="code ${(q)dir}" ;;
-    *)      BUFFER="cd ${(q)dir}" ;;
-  esac
+  BUFFER="cd ${(q)dir}"
   zle accept-line
 }
 zle -N _pick_folder
@@ -253,8 +247,7 @@ unalias fgrep fk 2>/dev/null
 
 # fgrep <text> [folder...]: search inside files.
 #   Enter  read the file here, at the match (q to come back to the list)
-#   Ctrl+E edit in vim at the match        Ctrl+O open in VS Code at the match
-#   Ctrl+G go to the file's folder
+#   Ctrl+E edit in vim at the match        Ctrl+G go to the file's folder
 fgrep() {
   if (( $# == 0 )); then
     print -u2 "usage: fgrep <text> [folder...]"
@@ -275,12 +268,11 @@ fgrep() {
   out=$(rg --line-number --no-heading --color=always --smart-case \
            --hidden "${_RG_SKIP[@]}" -- "$@" |
         fzf --ansi --delimiter=: --expect=ctrl-g \
-            --header 'Enter: view · Ctrl+E: vim · Ctrl+O: VS Code · Ctrl+G: go to its folder' \
+            --header 'Enter: view · Ctrl+E: vim · Ctrl+G: go to its folder' \
             --preview "$preview" \
             --preview-window "$_PREVIEW_WINDOW,+{2}+3/3,~3" \
             --bind "enter:execute($view)" \
-            --bind 'ctrl-e:execute(${EDITOR:-vim} +{2} {1} < /dev/tty > /dev/tty)' \
-            --bind 'ctrl-o:execute-silent(code -g {1}:{2})')
+            --bind 'ctrl-e:execute(${EDITOR:-vim} +{2} {1} < /dev/tty > /dev/tty)')
 
   # Ctrl+G: go to the folder of the highlighted match.
   if [[ ${out%%$'\n'*} == ctrl-g ]]; then

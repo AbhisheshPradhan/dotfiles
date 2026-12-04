@@ -4,12 +4,12 @@ Pick **one** line each hour and do it on real work. Each takes about 10 seconds.
 
 - [ ] **Ctrl+F** → **Enter**: read a code file without leaving the terminal
 - [ ] **Ctrl+F** → **Enter** on an image or PDF: it opens in Preview
-- [ ] **Ctrl+F** → **Ctrl+O**: open a file in VS Code
 - [ ] **Ctrl+F** → **Ctrl+E**: fix something in vim (`i` type · `Esc` · `:wq` save)
 - [ ] **Ctrl+F** → **Ctrl+G**: jump to the folder a file lives in
 - [ ] `cp ` then **Ctrl+F**: paste a file's path into a command
 - [ ] **Ctrl+G** → **Enter**: from `~`, go into a folder 3+ levels deep
-- [ ] **Ctrl+G** → **Ctrl+O**: open a whole project in VS Code
+- [ ] **Ctrl+G** → **Enter**, then `code .`: open a project in VS Code
+- [ ] In VS Code: **Cmd+P** to open a file, **Cmd+Shift+F** to search
 - [ ] `z` + part of a name: jump to a project from anywhere
 - [ ] `fgrep name`: find where a function is defined
 - [ ] **Ctrl+R**: re-run a command you used earlier today
@@ -37,7 +37,6 @@ Pick **one** line each hour and do it on real work. Each takes about 10 seconds.
 |---|---|
 | **Enter** | Open: read the file here (images/PDFs → Preview), or go into the folder |
 | **Ctrl+E** | Edit in vim |
-| **Ctrl+O** | Open in VS Code |
 | **Ctrl+G** | Go to the file's folder |
 | **Esc** | Cancel |
 

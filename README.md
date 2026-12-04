@@ -30,7 +30,6 @@ Inside a list:
 |---|---|
 | **Enter** | Open: read the file in the terminal (images/PDFs → Preview), or go into the folder |
 | **Ctrl+E** | Edit in vim |
-| **Ctrl+O** | Open in VS Code |
 | **Ctrl+G** | Go to the file's folder |
 | **Esc** | Cancel |
 
