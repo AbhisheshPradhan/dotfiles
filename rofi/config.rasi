@@ -1,0 +1,55 @@
+configuration {
+    show-icons:   true;
+    display-drun: "Apps";
+    font:         "JetBrains Mono 13";
+}
+
+@theme "/dev/null"
+
+* {
+    bg:     #000000;
+    fg:     #d0d0d0;
+    accent: #33ccff;
+    muted:  #666666;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 600px;
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    spacing: 10px;
+    padding: 8px;
+}
+
+prompt { text-color: @accent; }
+entry  { placeholder: "Search..."; placeholder-color: @muted; }
+
+listview {
+    lines: 8;
+    scrollbar: false;
+    spacing: 4px;
+    padding: 8px 0 0 0;
+}
+
+element {
+    padding: 8px;
+    border-radius: 6px;
+    spacing: 10px;
+}
+
+element selected.normal {
+    background-color: #1a1a1a;
+    text-color: @accent;
+}
+
+element-icon { size: 20px; }
+element-text { text-color: inherit; vertical-align: 0.5; }

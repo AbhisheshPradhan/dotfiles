@@ -169,6 +169,12 @@ link_config() {
 }
 
 link_app_configs() {
+  # Linux desktop (Hyprland + rofi)
+  if [[ "$(uname -s)" == Linux ]]; then
+    link_config hypr/hyprland.lua "$HOME/.config/hypr/hyprland.lua"
+    link_config rofi/config.rasi  "$HOME/.config/rofi/config.rasi"
+  fi		
+
   # VS Code keeps its settings in a different folder on each OS
   # ("Darwin" is the name macOS reports for itself).
   local vscode_dir
