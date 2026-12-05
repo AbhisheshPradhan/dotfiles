@@ -53,6 +53,6 @@ Paths, API keys and prompt tweaks for one machine go in `~/.zshrc.local`. It loa
 | `install.sh` | One-time setup script |
 | `PRACTICE.md` | Short exercises and cheat sheet |
 | `vscode/` | VS Code `settings.json`, `keybindings.json` (linked into VS Code's settings folder) and `extensions.txt` (installed by the script) |
-| `ghostty/config` | Ghostty config (linked to `~/.config/ghostty/config`) |
+| `ghostty/config.ghostty` | Ghostty config (linked to `~/.config/ghostty/config.ghostty`) |
 
 Install VS Code and Ghostty yourself first; the script only links their config. To refresh the extension list: `code --list-extensions > ~/.dotfiles/vscode/extensions.txt`
