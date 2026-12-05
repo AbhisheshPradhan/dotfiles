@@ -323,3 +323,15 @@ if command -v zoxide >/dev/null 2>&1; then
   unfunction zi 2>/dev/null
   unalias zi 2>/dev/null
 fi
+
+# Word jumping: Ctrl+arrows (Linux) and Option+arrows (Mac)
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;3C' forward-word
+
+# Word jumping: Ctrl+arrows (Linux) and Option+arrows (Mac)
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;3C' forward-word
