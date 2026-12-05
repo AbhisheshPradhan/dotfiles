@@ -5,11 +5,13 @@ My minimal terminal setup for **zsh** on macOS and Linux. Everyday commands (`ls
 ## Install
 
 ```sh
-git clone https://github.com/YOUR-USERNAME/dotfiles.git ~/dotfiles
-cd ~/dotfiles && ./install.sh
+git clone https://github.com/AbhisheshPradhan/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles && ./install.sh
 ```
 
-The installer installs the tools, backs up any existing `~/.zshrc`, and links `~/.zshrc` to `~/dotfiles/zshrc`. Then open a new terminal, or run `exec zsh`.
+The installer installs the tools, backs up any existing `~/.zshrc`, and links `~/.zshrc` to `~/.dotfiles/zshrc`. It links your VS Code and Ghostty config the same way. Then open a new terminal, or run `exec zsh`.
+
+Keep `~/.dotfiles`: your config files point into it. Any change you make (in `~/.zshrc` or VS Code's settings screen) lands in the repo, so `git commit` and `git push` back it up.
 
 ## What you get
 
@@ -50,3 +52,7 @@ Paths, API keys and prompt tweaks for one machine go in `~/.zshrc.local`. It loa
 | `zshrc` | The shell config (linked to `~/.zshrc`) |
 | `install.sh` | One-time setup script |
 | `PRACTICE.md` | Short exercises and cheat sheet |
+| `vscode/` | VS Code `settings.json`, `keybindings.json` (linked into VS Code's settings folder) and `extensions.txt` (installed by the script) |
+| `ghostty/config` | Ghostty config (linked to `~/.config/ghostty/config`) |
+
+Install VS Code and Ghostty yourself first; the script only links their config. To refresh the extension list: `code --list-extensions > ~/.dotfiles/vscode/extensions.txt`

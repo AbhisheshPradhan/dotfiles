@@ -1,6 +1,6 @@
 # =============================================================================
 #  ~/.zshrc: cross-platform (macOS + Linux)
-#  Source of truth: ~/dotfiles/zshrc (symlinked to ~/.zshrc by install.sh)
+#  Source of truth: ~/.dotfiles/zshrc (symlinked to ~/.zshrc by install.sh)
 #
 #  Tools: fzf · zoxide · ripgrep (rg) · bat
 #  Keys: Ctrl+F (files) · Ctrl+G (folders) · Ctrl+R (history)

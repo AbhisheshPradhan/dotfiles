@@ -3,14 +3,20 @@
 #  install.sh: bootstrap the zsh + fzf/zoxide/ripgrep/bat setup
 #
 #  Usage:
-#    git clone https://github.com/<you>/dotfiles.git ~/dotfiles
-#    cd ~/dotfiles && ./install.sh
+#    git clone https://github.com/AbhisheshPradhan/dotfiles.git ~/.dotfiles
+#    cd ~/.dotfiles && ./install.sh
 #
 #  What it does (you can safely run it more than once):
 #    1. Installs zsh, fzf, zoxide, ripgrep, bat (apt / dnf / pacman / zypper / brew)
+#       and the JetBrains Mono font
 #    2. Fixes distro quirks (batcat -> bat, fzf too old for `fzf --zsh`)
-#    3. Backs up any existing ~/.zshrc and symlinks ~/dotfiles/zshrc in its place
+#    3. Backs up any existing ~/.zshrc and symlinks ~/.dotfiles/zshrc in its place
 #    4. Offers to make zsh your login shell
+#    5. Links VS Code and Ghostty config, and installs VS Code extensions
+#       (install the apps yourself; missing apps/files are skipped)
+#
+#  Config files are symlinked, so keep this folder: edits you make to them
+#  land in the repo, ready to commit and push.
 # =============================================================================
 set -euo pipefail
 
@@ -63,6 +69,21 @@ install_packages() {
       die "Unsupported OS: $(uname -s)"
       ;;
   esac
+}
+
+# Font used by VS Code. Installed separately so a missing package only warns.
+install_fonts() {
+  local ok=0
+  case "$(uname -s)" in
+    Darwin)       brew install --cask font-jetbrains-mono && ok=1 ;;
+    *)
+      if   have apt-get; then $SUDO apt-get install -y fonts-jetbrains-mono && ok=1
+      elif have dnf;     then $SUDO dnf install -y jetbrains-mono-fonts-all && ok=1
+      elif have pacman;  then $SUDO pacman -S --needed --noconfirm ttf-jetbrains-mono && ok=1
+      elif have zypper;  then $SUDO zypper install -y jetbrains-mono-fonts && ok=1
+      fi ;;
+  esac || true
+  (( ok )) || warn "Could not install JetBrains Mono; get it from https://www.jetbrains.com/lp/mono/"
 }
 
 # -----------------------------------------------------------------------------
@@ -137,16 +158,57 @@ set_default_shell() {
 }
 
 # -----------------------------------------------------------------------------
+# 5. App config (VS Code, Ghostty)
+# -----------------------------------------------------------------------------
+# Links a file from the repo, if it is there. Creates the target folder first.
+link_config() {
+  local src="$DOTFILES_DIR/$1" dest="$2"
+  [[ -e "$src" ]] || return 0
+  mkdir -p "$(dirname "$dest")"
+  link_file "$src" "$dest"
+}
+
+link_app_configs() {
+  # VS Code keeps its settings in a different folder on each OS
+  # ("Darwin" is the name macOS reports for itself).
+  local vscode_dir
+  if [[ "$(uname -s)" == Darwin ]]; then
+    vscode_dir="$HOME/Library/Application Support/Code/User"
+  else
+    vscode_dir="$HOME/.config/Code/User"
+  fi
+
+  link_config vscode/settings.json    "$vscode_dir/settings.json"
+  link_config vscode/keybindings.json "$vscode_dir/keybindings.json"
+  link_config ghostty/config          "$HOME/.config/ghostty/config"
+
+  local ext_list="$DOTFILES_DIR/vscode/extensions.txt"
+  if [[ -f "$ext_list" ]]; then
+    if have code; then
+      info "Installing VS Code extensions"
+      grep -v '^[[:space:]]*\(#\|$\)' "$ext_list" | while read -r ext; do
+        code --install-extension "$ext" >/dev/null || warn "Could not install extension: $ext"
+      done
+    else
+      warn "VS Code not installed yet; install it, then re-run ./install.sh for extensions"
+    fi
+  fi
+}
+
+# -----------------------------------------------------------------------------
 main() {
   [[ -f "$DOTFILES_DIR/zshrc" ]] || die "zshrc not found in $DOTFILES_DIR"
 
   install_packages
+  install_fonts
   fix_quirks
   link_file "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
   set_default_shell
+  link_app_configs
 
   echo
   info "Done. Start a new terminal, or run:  exec zsh"
+  info "Keep $DOTFILES_DIR: your config files link to it."
 }
 
 main "$@"

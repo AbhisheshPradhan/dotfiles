@@ -1,0 +1,113 @@
+{
+	// ── Editor ──────────────────────────────────────────────
+	"editor.fontSize": 14,
+	"editor.fontFamily": "'JetBrains Mono', Menlo, Monaco, 'Courier New', monospace",
+	"editor.tabSize": 2,
+	"editor.insertSpaces": true,
+	"editor.detectIndentation": false,
+	"editor.minimap.enabled": false,
+	"editor.accessibilitySupport": "off",
+	"editor.unicodeHighlight.ambiguousCharacters": false,
+	"editor.inlineSuggest.showToolbar": "onHover",
+	"diffEditor.ignoreTrimWhitespace": false,
+
+	// ── Formatting ─────────────────────────────────────────
+	// Prettier is the global default, so JS/TS/JSX/TSX/JSON/JSONC/HTML/CSS/SCSS
+	// don't need their own overrides.
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.formatOnSave": true,
+	"editor.formatOnPaste": true,
+	"typescript.format.enable": false,
+
+	"prettier.useTabs": false,
+	"prettier.tabWidth": 2,
+	"prettier.singleAttributePerLine": true,
+
+	"javascript.preferences.quoteStyle": "double",
+	"typescript.preferences.quoteStyle": "double",
+
+	// Non-Prettier languages
+	"[blade]": {
+		"editor.defaultFormatter": "shufo.vscode-blade-formatter",
+	},
+	"[prisma]": {
+		"editor.defaultFormatter": "Prisma.prisma",
+	},
+	"[dockerfile]": {
+		"editor.defaultFormatter": "ms-azuretools.vscode-containers",
+	},
+	"[csharp]": {
+		"editor.defaultFormatter": "ms-dotnettools.csharp",
+	},
+	"[c]": {
+		"editor.defaultFormatter": "ms-vscode.cpptools",
+	},
+	// cpptools uses clang-format; without a .clang-format file it falls back
+	// to "Visual Studio" (4-space indent). Use 2 spaces everywhere instead.
+	"C_Cpp.clang_format_fallbackStyle": "{ BasedOnStyle: LLVM, IndentWidth: 2, UseTab: Never }",
+
+	// Blade formatter (shufo)
+	"bladeFormatter.format.wrapAttributes": "force-expand-multiline",
+	"bladeFormatter.format.wrapLineLength": 140,
+	"bladeFormatter.format.noMultipleEmptyLines": true,
+	"bladeFormatter.format.sortTailwindcssClasses": true,
+	"bladeFormatter.format.sortHtmlAttributes": "idiomatic",
+
+	// ── AI / completions ───────────────────────────────────
+	"github.copilot.enable": {
+		"*": false,
+		"plaintext": false,
+		"markdown": false,
+		"scminput": false,
+	},
+	"bitoAI.codeCompletion.enableAutoCompletion": true,
+	"bitoAI.codeCompletion.enableCommentToCode": true,
+	"bitoAI.codeCompletion.setAutoCompletionTriggerLogic": 250,
+	"claudeCode.preferredLocation": "panel",
+	"claudeCode.hideOnboarding": true,
+	"chat.commandCenter.enabled": false,
+	"chat.titleBar.openInAgentsWindow.enabled": false,
+
+	// ── Workbench / UI ─────────────────────────────────────
+	"workbench.colorTheme": "Aura Dracula Spirit (Soft)",
+	"workbench.iconTheme": null,
+	"workbench.startupEditor": "none",
+	"workbench.editor.enablePreview": false,
+	"workbench.statusBar.visible": false,
+	"workbench.layoutControl.enabled": false,
+	"workbench.navigationControl.enabled": false,
+	"workbench.browser.showInTitleBar": false,
+	"workbench.secondarySideBar.defaultVisibility": "hidden",
+	"window.commandCenter": false,
+	"terminal.integrated.initialHint": false,
+	// font-family / font-size
+	"terminal.integrated.fontFamily": "JetBrains Mono",
+	"terminal.integrated.fontSize": 14,
+	"terminal.integrated.fontLigatures.enabled": true, // Ghostty turns ligatures on by default
+
+	// adjust-cell-height = 35%
+	"terminal.integrated.lineHeight": 1.35,
+
+	// mouse-scroll-multiplier = 2
+	"terminal.integrated.mouseWheelScrollSensitivity": 2,
+
+	// copy-on-select = clipboard
+	"terminal.integrated.copyOnSelection": true,
+
+	// window-save-state = always
+	"terminal.integrated.enablePersistentSessions": true,
+	"terminal.integrated.persistentSessionReviveProcess": "onExitAndWindowClose",
+
+	// general snappiness
+	"terminal.integrated.gpuAcceleration": "on",
+	"terminal.integrated.smoothScrolling": false,
+
+	"interactiveWindow.collapseCellInputCode": "always",
+
+	// ── Explorer / misc ────────────────────────────────────
+	"explorer.confirmDragAndDrop": false,
+	"explorer.confirmDelete": false,
+	"extensions.ignoreRecommendations": true,
+	"security.workspace.trust.enabled": false,
+	"update.showReleaseNotes": false,
+}
