@@ -71,3 +71,6 @@ window-save-state = always
 keybind = super+t=new_tab
 keybind = super+n=new_window
 keybind = super+w=close_surface
+
+keybind = ctrl+shift+arrow_left=unbind
+keybind = ctrl+shift+arrow_right=unbind
