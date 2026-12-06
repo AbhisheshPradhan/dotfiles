@@ -75,3 +75,8 @@ keybind = super+w=close_surface
 keybind = ctrl+shift+arrow_left=unbind
 keybind = ctrl+shift+arrow_right=unbind
 font-feature = -calt, -liga, -dlig
+
+# Teal blinking cursor, matching Hyprland's active window border
+cursor-color = #1ae5cc
+cursor-text = #000000
+cursor-style-blink = true

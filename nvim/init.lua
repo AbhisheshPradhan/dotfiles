@@ -122,6 +122,12 @@ require("lazy").setup({
     end,
   },
 
+  -- Animated cursor: it glides to where it's going instead of jumping.
+  {
+    "sphamba/smear-cursor.nvim",
+    opts = { cursor_color = "#1ae5cc" }, -- keep in step with c.cursor below
+  },
+
   -- Format on save with Prettier, like VS Code. Prettier comes from the
   -- project's node_modules if it has one, otherwise from the global install.
   -- Settings come from the project's .prettierrc, or ~/.prettierrc (dotfiles).
@@ -166,6 +172,7 @@ local c = {
   cyan      = "#82e2ff", -- types and classes
   red       = "#ff6767", -- errors
   loop      = "#f7768e", -- for, while, do, continue (a soft red)
+  cursor    = "#1ae5cc", -- teal, like Hyprland's active window border
 }
 
 local highlights = {
@@ -173,7 +180,7 @@ local highlights = {
   Normal       = { fg = c.fg, bg = c.bg },
   NormalFloat  = { fg = c.fg, bg = c.bg_float },
   FloatBorder  = { fg = c.line_nr, bg = c.bg_float },
-  Cursor       = { fg = c.bg, bg = c.accent },
+  Cursor       = { fg = c.bg, bg = c.cursor },
   CursorLine   = { bg = c.bg_line },
   CursorLineNr = { fg = c.accent, bold = true },
   LineNr       = { fg = c.line_nr },
@@ -262,3 +269,12 @@ opt.cursorline = true
 for group, spec in pairs(highlights) do
   vim.api.nvim_set_hl(0, group, spec)
 end
+
+-- Blinking cursor in the theme's teal: block in normal mode, bar when typing.
+-- (Ghostty's cursor-color in ghostty/config.ghostty is the same teal.)
+opt.guicursor = table.concat({
+  "n-v-c-sm:block-Cursor",
+  "i-ci-ve:ver25-Cursor",
+  "r-cr-o:hor20-Cursor",
+  "a:blinkwait300-blinkon500-blinkoff500",
+}, ",")
