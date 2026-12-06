@@ -15,38 +15,33 @@ Keep `~/.dotfiles`: your config files point into it. Any change you make (in `~/
 
 ## What you get
 
-| Keys / command | Does |
-|---|---|
-| **Ctrl+F** | Find a file |
-| **Ctrl+G** | Find a folder |
-| **Ctrl+R** | Re-run an old command |
-| `z name` | Jump to a folder you've used before |
-| `fgrep text` | Search inside files |
-| `fk` | Force-quit a stuck program |
+| Keys / command | Does                                |
+| -------------- | ----------------------------------- |
+| **Ctrl+F**     | Find a file                         |
+| **Ctrl+G**     | Find a folder                       |
+| **Ctrl+R**     | Re-run an old command               |
+| `z name`       | Jump to a folder you've used before |
+| `fgrep text`   | Search inside files                 |
+| `fk`           | Force-quit a stuck program          |
 
 On an **empty prompt**, Ctrl+F and Ctrl+G **open** what you pick. **Partway through a command** (`cp `, `mv `, `code `…), they **paste the path** instead.
 
 Inside a list:
 
-| Key | Does |
-|---|---|
-| **Enter** | Open: read the file in the terminal (images/PDFs → Preview), or go into the folder |
-| **Ctrl+E** | Edit in Neovim |
-| **Ctrl+G** | Go to the file's folder |
-| **Esc** | Cancel |
+| Key        | Does                                                                               |
+| ---------- | ---------------------------------------------------------------------------------- |
+| **Enter**  | Open: read the file in the terminal (images/PDFs → Preview), or go into the folder |
+| **Ctrl+E** | Edit in Neovim                                                                     |
+| **Ctrl+G** | Go to the file's folder                                                            |
+| **Esc**    | Cancel                                                                             |
 
 To build the habit, see [PRACTICE.md](PRACTICE.md).
 
 ## Neovim
 
-`vim` opens Neovim, and it's the default editor (`$EDITOR`). Selecting works like a normal editor:
+`vim` opens Neovim, and it's the default editor (`$EDITOR`).
 
-| Keys | Does |
-|---|---|
-| **Shift+arrows**, **Shift+Home/End** | Select by character, or to the start/end of the line |
-| **Ctrl+Shift+Left/Right** (Option+Shift on Mac) | Select by word |
-| A plain arrow | Stop selecting |
-| **y** / **d** / **c** / **p** | Copy / delete / replace / paste over the selection |
+Editing is standard Vim: `v`/`V` to select, `ciw` to change a word, `u` to undo. Arrow keys are disabled in Normal mode to build the `hjkl` habit.
 
 Copying uses the system clipboard. Over SSH it lands on the machine you're typing on.
 
@@ -64,14 +59,14 @@ Paths, API keys and prompt tweaks for one machine go in `~/.zshrc.local`. It loa
 
 ## Files
 
-| File | Purpose |
-|---|---|
-| `zshrc` | The shell config (linked to `~/.zshrc`) |
-| `install.sh` | One-time setup script |
-| `PRACTICE.md` | Short exercises and cheat sheet |
-| `vscode/` | VS Code `settings.json`, `keybindings.json` (linked into VS Code's settings folder) and `extensions.txt` (installed by the script) |
-| `ghostty/config.ghostty` | Ghostty config (linked to `~/.config/ghostty/config.ghostty`) |
-| `nvim/init.lua` | Neovim config (linked to `~/.config/nvim/init.lua`) |
-| `prettierrc` | Default Prettier settings for VS Code and Neovim (linked to `~/.prettierrc`) |
+| File                     | Purpose                                                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `zshrc`                  | The shell config (linked to `~/.zshrc`)                                                                                            |
+| `install.sh`             | One-time setup script                                                                                                              |
+| `PRACTICE.md`            | Short exercises and cheat sheet                                                                                                    |
+| `vscode/`                | VS Code `settings.json`, `keybindings.json` (linked into VS Code's settings folder) and `extensions.txt` (installed by the script) |
+| `ghostty/config.ghostty` | Ghostty config (linked to `~/.config/ghostty/config.ghostty`)                                                                      |
+| `nvim/init.lua`          | Neovim config (linked to `~/.config/nvim/init.lua`)                                                                                |
+| `prettierrc`             | Default Prettier settings for VS Code and Neovim (linked to `~/.prettierrc`)                                                       |
 
 Install VS Code and Ghostty yourself first; the script only links their config. To refresh the extension list: `code --list-extensions > ~/.dotfiles/vscode/extensions.txt`
