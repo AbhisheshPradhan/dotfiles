@@ -17,7 +17,9 @@ opt.expandtab = true       -- spaces, not tabs
 opt.shiftwidth = 2
 opt.tabstop = 2
 opt.undofile = true        -- undo history survives closing the file
+
 -- -----------------------------------------------------------------------------
+--
 -- Clipboard: y / p use the system clipboard
 --
 --   Locally this uses pbcopy (Mac) or wl-clipboard (Linux).
