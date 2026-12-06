@@ -173,6 +173,7 @@ link_app_configs() {
   if [[ "$(uname -s)" == Linux ]]; then
     link_config hypr/hyprland.lua "$HOME/.config/hypr/hyprland.lua"
     link_config rofi/config.rasi  "$HOME/.config/rofi/config.rasi"
+    link_config waybar            "$HOME/.config/waybar"
   fi		
 
   # VS Code keeps its settings in a different folder on each OS
