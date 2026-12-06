@@ -22,8 +22,8 @@ opt.undofile = true        -- undo history survives closing the file
 -- Editor-style selection
 --
 --   Shift+arrows / Shift+Home / Shift+End   select by character / to line edge
---   Ctrl+Shift+Left/Right                   select by word
---   Option+Shift+Left/Right (Mac)           select by word
+--   Ctrl+Shift+Left/Right                   select word by word (see below)
+--   Option+Shift+Left/Right (Mac)           same, on a Mac
 --   A plain arrow key                       ends the selection
 --
 --   With text selected:  y copy · d delete · c replace · p paste over it
@@ -31,14 +31,26 @@ opt.undofile = true        -- undo history survives closing the file
 opt.keymodel = { "startsel", "stopsel" } -- shifted keys start, plain keys stop
 opt.selection = "exclusive"              -- cursor sits between characters, like editors
 
-local word_keys = {
-  ["<C-S-Left>"] = "b", ["<C-S-Right>"] = "el",
-  ["<M-S-Left>"] = "b", ["<M-S-Right>"] = "el",
-}
-for key, motion in pairs(word_keys) do
-  map("n", key, "v" .. motion, { desc = "Select by word" })
-  map("x", key, motion, { desc = "Extend selection by word" })
-  map("i", key, "<C-o>v" .. motion, { desc = "Select by word" })
+-- Word jumps that stop at BOTH ends of every word, like this:
+--   |hello world  ->  hello| world  ->  hello |world  ->  hello world|
+-- Ctrl+Left/Right (Option on Mac) just move; add Shift to select as you go.
+opt.virtualedit = "onemore" -- lets the cursor sit just after the last word on a line
+
+local word_edge = [[\k\@<=\k\@!\|\k\@<!\k]] -- end of a word, or start of one
+function _G.WordEdge(backward)
+  vim.fn.search(word_edge, backward and "bW" or "W")
+end
+
+for _, mod in ipairs({ "C", "M" }) do
+  for dir, back in pairs({ Left = "true", Right = "false" }) do
+    local jump = "<Cmd>lua WordEdge(" .. back .. ")<CR>"
+    local move, sel = "<" .. mod .. "-" .. dir .. ">", "<" .. mod .. "-S-" .. dir .. ">"
+    map({ "n", "i" }, move, jump, { desc = "Jump to next word edge" })
+    map("x", move, "<Esc>" .. jump, { desc = "Stop selecting, jump to word edge" })
+    map("n", sel, "v" .. jump, { desc = "Select to next word edge" })
+    map("x", sel, jump, { desc = "Extend selection to next word edge" })
+    map("i", sel, "<C-o>v" .. jump, { desc = "Select to next word edge" })
+  end
 end
 
 -- -----------------------------------------------------------------------------
