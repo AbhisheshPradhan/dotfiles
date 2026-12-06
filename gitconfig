@@ -1,0 +1,2 @@
+[alias]
+	t = log --graph --oneline --decorate --all
