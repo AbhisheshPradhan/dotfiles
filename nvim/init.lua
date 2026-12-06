@@ -276,3 +276,6 @@ opt.guicursor = table.concat({
   "a:blinkwait300-blinkon500-blinkoff500",
 }, ",")
 
+for _, key in ipairs({"<Up>", "<Down>", "<Left>", "<Right>"}) do
+  vim.keymap.set({"n","x"},key,"<Nop>")
+end
