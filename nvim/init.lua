@@ -191,12 +191,11 @@ local c = {
   line_nr   = "#3b4261",
   comment   = "#565f89",
   accent    = "#7aa2f7", -- keywords, tags, cursor (purple #a277ff in VS Code)
-  pink      = "#f694ff", -- imports, HTML attributes
   green     = "#61ffca", -- strings, numbers, constants
   orange    = "#ffca85", -- functions
   cyan      = "#82e2ff", -- types and classes
   red       = "#ff6767", -- errors
-  loop      = "#f7768e", -- for, while, do, continue (a soft red)
+  loop      = "#f7768e", -- loops, imports, async/await, special values
   cursor    = "#1ae5cc", -- teal, like Hyprland's active window border
 }
 
@@ -233,7 +232,7 @@ local highlights = {
   Statement    = { fg = c.accent },
   Conditional  = { fg = c.accent },
   Repeat       = { fg = c.loop },
-  Include      = { fg = c.pink },
+  Include      = { fg = c.loop },
   PreProc      = { fg = c.accent },
   StorageClass = { fg = c.accent },
   String       = { fg = c.green },
@@ -244,7 +243,7 @@ local highlights = {
   Function     = { fg = c.orange },
   Identifier   = { fg = c.fg },
   Type         = { fg = c.cyan },
-  Special      = { fg = c.pink },
+  Special      = { fg = c.loop },
   Operator     = { fg = c.accent },
   Delimiter    = { fg = c.fg },
   Tag          = { fg = c.accent },
@@ -261,12 +260,12 @@ local highlights = {
   ["@function.builtin"]     = { fg = c.orange },
   ["@constructor"]          = { fg = c.cyan },
   ["@type.builtin"]         = { fg = c.cyan },
-  ["@keyword.import"]       = { fg = c.pink },
+  ["@keyword.import"]       = { fg = c.loop },
   ["@keyword.repeat"]       = { fg = c.loop },
-  ["@keyword.coroutine"]    = { fg = c.pink, italic = true },
+  ["@keyword.coroutine"]    = { fg = c.loop, italic = true },
   ["@punctuation.special"]  = { fg = c.cyan },
   ["@tag"]                  = { fg = c.accent },
-  ["@tag.attribute"]        = { fg = c.pink },
+  ["@tag.attribute"]        = { fg = c.accent },
   ["@tag.delimiter"]        = { fg = c.fg },
   ["@markup.heading"]       = { fg = c.accent, bold = true },
   ["@markup.raw"]           = { fg = c.green },
