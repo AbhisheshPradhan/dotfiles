@@ -74,3 +74,4 @@ keybind = super+w=close_surface
 
 keybind = ctrl+shift+arrow_left=unbind
 keybind = ctrl+shift+arrow_right=unbind
+font-feature = -calt, -liga, -dlig

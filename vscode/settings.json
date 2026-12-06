@@ -83,7 +83,7 @@
   // font-family / font-size
   "terminal.integrated.fontFamily": "JetBrains Mono",
   "terminal.integrated.fontSize": 14,
-  "terminal.integrated.fontLigatures.enabled": true, // Ghostty turns ligatures on by default
+  "terminal.integrated.fontLigatures.enabled": false, // ligatures off, same as Ghostty
 
   // adjust-cell-height = 35%
   "terminal.integrated.lineHeight": 1.35,
