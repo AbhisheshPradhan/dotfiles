@@ -125,7 +125,20 @@ require("lazy").setup({
   -- Animated cursor: it glides to where it's going instead of jumping.
   {
     "sphamba/smear-cursor.nvim",
-    opts = { cursor_color = "#1ae5cc" }, -- keep in step with c.cursor below
+    opts = {
+      cursor_color = "#1ae5cc", -- keep in step with c.cursor below
+      -- show only the animated cursor, not the terminal cursor as well
+      hide_target_hack = true,
+      never_draw_over_target = true,
+      -- faster, snappier movement
+      stiffness = 0.8,
+      trailing_stiffness = 0.6,
+      stiffness_insert_mode = 0.7,
+      trailing_stiffness_insert_mode = 0.7,
+      damping = 0.95,
+      damping_insert_mode = 0.95,
+      distance_stop_animating = 0.5,
+    },
   },
 
   -- Format on save with Prettier, like VS Code. Prettier comes from the
