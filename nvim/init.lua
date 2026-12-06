@@ -62,3 +62,49 @@ if vim.env.SSH_TTY then
     paste = { ["+"] = paste_local, ["*"] = paste_local },
   }
 end
+
+-- -----------------------------------------------------------------------------
+-- Plugins (lazy.nvim): installs itself and the plugins below on first start
+-- -----------------------------------------------------------------------------
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not vim.uv.fs_stat(lazypath) then
+  vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable",
+    "https://github.com/folke/lazy.nvim.git", lazypath })
+end
+opt.rtp:prepend(lazypath)
+
+-- Languages to highlight. Add more names here (see :TSInstall <Tab>).
+local languages = {
+  "bash", "c", "css", "go", "html", "javascript", "json", "lua", "markdown",
+  "markdown_inline", "python", "rust", "toml", "tsx", "typescript", "vim",
+  "vimdoc", "yaml",
+}
+
+require("lazy").setup({
+  -- Colour scheme. Swap "tokyonight-night" for -storm, -moon or -day to taste.
+  {
+    "folke/tokyonight.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      vim.cmd.colorscheme("tokyonight-night")
+    end,
+  },
+
+  -- Tree-sitter: highlighting that understands the code, not just keywords.
+  -- Needs the tree-sitter CLI and a C compiler (install.sh adds them).
+  {
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+      require("nvim-treesitter").install(languages)
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function(args)
+          pcall(vim.treesitter.start, args.buf) -- skips languages with no parser
+        end,
+      })
+    end,
+  },
+}, { install = { colorscheme = { "tokyonight-night" } } })
