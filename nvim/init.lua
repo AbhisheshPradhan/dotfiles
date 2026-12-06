@@ -138,7 +138,7 @@ local c = {
   line_nr   = "#3b4261",
   comment   = "#565f89",
   accent    = "#7aa2f7", -- keywords, tags, cursor (purple #a277ff in VS Code)
-  pink      = "#f694ff", -- properties, attributes, operators
+  pink      = "#f694ff", -- loops, imports, HTML attributes
   green     = "#61ffca", -- strings, numbers, constants
   orange    = "#ffca85", -- functions
   cyan      = "#82e2ff", -- types and classes
@@ -190,7 +190,7 @@ local highlights = {
   Identifier   = { fg = c.fg },
   Type         = { fg = c.cyan },
   Special      = { fg = c.pink },
-  Operator     = { fg = c.pink },
+  Operator     = { fg = c.accent },
   Delimiter    = { fg = c.fg },
   Tag          = { fg = c.accent },
   Error        = { fg = c.red },
@@ -200,8 +200,9 @@ local highlights = {
   ["@variable"]             = { fg = c.fg },
   ["@variable.builtin"]     = { fg = c.accent },
   ["@variable.parameter"]   = { fg = c.fg, italic = true },
-  ["@variable.member"]      = { fg = c.pink },
-  ["@property"]             = { fg = c.pink },
+  ["@variable.member"]      = { fg = c.accent },
+  ["@property"]             = { fg = c.accent },
+  ["@operator"]             = { fg = c.accent },
   ["@function.builtin"]     = { fg = c.orange },
   ["@constructor"]          = { fg = c.cyan },
   ["@type.builtin"]         = { fg = c.cyan },
