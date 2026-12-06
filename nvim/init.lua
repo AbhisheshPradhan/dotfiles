@@ -66,6 +66,8 @@ end
 -- -----------------------------------------------------------------------------
 -- Plugins (lazy.nvim): installs itself and the plugins below on first start
 -- -----------------------------------------------------------------------------
+vim.g.mapleader = " " -- Space starts custom shortcuts, e.g. Space+f to format
+
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable",
@@ -96,6 +98,28 @@ require("lazy").setup({
         end,
       })
     end,
+  },
+
+  -- Format on save with Prettier, like VS Code. Prettier comes from the
+  -- project's node_modules if it has one, otherwise from the global install.
+  -- Settings come from the project's .prettierrc, or ~/.prettierrc (dotfiles).
+  {
+    "stevearc/conform.nvim",
+    event = "BufWritePre",
+    cmd = "ConformInfo",
+    keys = {
+      { "<leader>f", function() require("conform").format() end, desc = "Format file" },
+    },
+    opts = {
+      formatters_by_ft = {
+        javascript = { "prettier" }, javascriptreact = { "prettier" },
+        typescript = { "prettier" }, typescriptreact = { "prettier" },
+        json = { "prettier" }, jsonc = { "prettier" },
+        css = { "prettier" }, scss = { "prettier" }, html = { "prettier" },
+        markdown = { "prettier" }, yaml = { "prettier" },
+      },
+      format_on_save = { timeout_ms = 2000, lsp_format = "fallback" },
+    },
   },
 })
 

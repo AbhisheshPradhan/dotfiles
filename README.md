@@ -52,6 +52,8 @@ Copying uses the system clipboard. Over SSH it lands on the machine you're typin
 
 Syntax highlighting uses Tree-sitter with my VS Code theme (Aura Dracula Spirit Soft) on a black background, with blue in place of its purple. Plugins install themselves the first time you open Neovim (`:Lazy` shows them). The colours are at the bottom of `nvim/init.lua`.
 
+Saving a JS, TS, JSON, CSS, HTML, Markdown or YAML file formats it with Prettier, the same as VS Code. **Space+F** formats without saving. Prettier's default settings live in `prettierrc` (linked to `~/.prettierrc`); a project's own `.prettierrc` wins over it.
+
 ## Tools
 
 [fzf](https://github.com/junegunn/fzf) (fuzzy lists) · [zoxide](https://github.com/ajeetdsouza/zoxide) (`z`) · [ripgrep](https://github.com/BurntSushi/ripgrep) (fast search) · [bat](https://github.com/sharkdp/bat) (syntax-highlighted previews) · [Neovim](https://neovim.io) (editor; `vim` opens it)
@@ -70,5 +72,6 @@ Paths, API keys and prompt tweaks for one machine go in `~/.zshrc.local`. It loa
 | `vscode/` | VS Code `settings.json`, `keybindings.json` (linked into VS Code's settings folder) and `extensions.txt` (installed by the script) |
 | `ghostty/config.ghostty` | Ghostty config (linked to `~/.config/ghostty/config.ghostty`) |
 | `nvim/init.lua` | Neovim config (linked to `~/.config/nvim/init.lua`) |
+| `prettierrc` | Default Prettier settings for VS Code and Neovim (linked to `~/.prettierrc`) |
 
 Install VS Code and Ghostty yourself first; the script only links their config. To refresh the extension list: `code --list-extensions > ~/.dotfiles/vscode/extensions.txt`
