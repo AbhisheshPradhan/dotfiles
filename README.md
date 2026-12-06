@@ -9,7 +9,7 @@ git clone https://github.com/AbhisheshPradhan/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles && ./install.sh
 ```
 
-The installer installs the tools, backs up any existing `~/.zshrc`, and links `~/.zshrc` to `~/.dotfiles/zshrc`. It links your VS Code and Ghostty config the same way. Then open a new terminal, or run `exec zsh`.
+The installer installs the tools, backs up any existing `~/.zshrc`, and links `~/.zshrc` to `~/.dotfiles/zshrc`. It links your VS Code, Ghostty and Neovim config the same way. Then open a new terminal, or run `exec zsh`.
 
 Keep `~/.dotfiles`: your config files point into it. Any change you make (in `~/.zshrc` or VS Code's settings screen) lands in the repo, so `git commit` and `git push` back it up.
 
@@ -31,15 +31,28 @@ Inside a list:
 | Key | Does |
 |---|---|
 | **Enter** | Open: read the file in the terminal (images/PDFs → Preview), or go into the folder |
-| **Ctrl+E** | Edit in vim |
+| **Ctrl+E** | Edit in Neovim |
 | **Ctrl+G** | Go to the file's folder |
 | **Esc** | Cancel |
 
 To build the habit, see [PRACTICE.md](PRACTICE.md).
 
+## Neovim
+
+`vim` opens Neovim, and it's the default editor (`$EDITOR`). Selecting works like a normal editor:
+
+| Keys | Does |
+|---|---|
+| **Shift+arrows**, **Shift+Home/End** | Select by character, or to the start/end of the line |
+| **Ctrl+Shift+Left/Right** (Option+Shift on Mac) | Select by word |
+| A plain arrow | Stop selecting |
+| **y** / **d** / **c** / **p** | Copy / delete / replace / paste over the selection |
+
+Copying uses the system clipboard. Over SSH it lands on the machine you're typing on.
+
 ## Tools
 
-[fzf](https://github.com/junegunn/fzf) (fuzzy lists) · [zoxide](https://github.com/ajeetdsouza/zoxide) (`z`) · [ripgrep](https://github.com/BurntSushi/ripgrep) (fast search) · [bat](https://github.com/sharkdp/bat) (syntax-highlighted previews)
+[fzf](https://github.com/junegunn/fzf) (fuzzy lists) · [zoxide](https://github.com/ajeetdsouza/zoxide) (`z`) · [ripgrep](https://github.com/BurntSushi/ripgrep) (fast search) · [bat](https://github.com/sharkdp/bat) (syntax-highlighted previews) · [Neovim](https://neovim.io) (editor; `vim` opens it)
 
 ## Machine-specific settings
 
@@ -54,5 +67,6 @@ Paths, API keys and prompt tweaks for one machine go in `~/.zshrc.local`. It loa
 | `PRACTICE.md` | Short exercises and cheat sheet |
 | `vscode/` | VS Code `settings.json`, `keybindings.json` (linked into VS Code's settings folder) and `extensions.txt` (installed by the script) |
 | `ghostty/config.ghostty` | Ghostty config (linked to `~/.config/ghostty/config.ghostty`) |
+| `nvim/init.lua` | Neovim config (linked to `~/.config/nvim/init.lua`) |
 
 Install VS Code and Ghostty yourself first; the script only links their config. To refresh the extension list: `code --list-extensions > ~/.dotfiles/vscode/extensions.txt`
