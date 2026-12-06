@@ -276,21 +276,3 @@ opt.guicursor = table.concat({
   "a:blinkwait300-blinkon500-blinkoff500",
 }, ",")
 
--- Up/Down never leave you in the indentation: if you'd land in the leading
--- spaces, jump to where the code starts (your column is still remembered).
-function _G.SnapToCode()
-  local first = vim.fn.getline("."):find("%S") or 0
-  if first > 0 and vim.fn.col(".") < first then
-    local want = vim.fn.winsaveview().curswant
-    vim.fn.cursor(vim.fn.line("."), first)
-    vim.fn.winrestview({ curswant = want })
-  end
-end
-for _, key in ipairs({ "<Up>", "<Down>" }) do
-  vim.keymap.set({ "n", "x", "i" }, key, key .. "<Cmd>lua SnapToCode()<CR>",
-    { desc = "Move, skipping indentation" })
-end
-for _, key in ipairs({ "j", "k" }) do
-  vim.keymap.set({ "n", "x" }, key, key .. "<Cmd>lua SnapToCode()<CR>",
-    { desc = "Move, skipping indentation" })
-end
