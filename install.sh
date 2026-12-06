@@ -43,7 +43,7 @@ install_packages() {
     Darwin)
       have brew || die "Homebrew not found. Install it from https://brew.sh first."
       info "Installing packages with Homebrew"
-      brew install zsh fzf zoxide ripgrep bat neovim
+      brew install zsh fzf zoxide ripgrep bat neovim tree-sitter-cli
       ;;
     Linux)
       if have apt-get; then
@@ -57,7 +57,7 @@ install_packages() {
         $SUDO dnf install -y zsh fzf ripgrep bat zoxide neovim git curl xdg-utils
       elif have pacman; then
         info "Installing packages with pacman"
-        $SUDO pacman -Syu --needed --noconfirm zsh fzf ripgrep bat zoxide neovim git curl xdg-utils
+        $SUDO pacman -Syu --needed --noconfirm zsh fzf ripgrep bat zoxide neovim tree-sitter-cli gcc git curl xdg-utils
       elif have zypper; then
         info "Installing packages with zypper"
         $SUDO zypper install -y zsh fzf ripgrep bat zoxide neovim git curl xdg-utils
