@@ -50,6 +50,8 @@ To build the habit, see [PRACTICE.md](PRACTICE.md).
 
 Copying uses the system clipboard. Over SSH it lands on the machine you're typing on.
 
+Syntax highlighting uses Tree-sitter with my VS Code theme (Aura Dracula Spirit Soft) on a black background, with blue in place of its purple. Plugins install themselves the first time you open Neovim (`:Lazy` shows them). The colours are at the bottom of `nvim/init.lua`.
+
 ## Tools
 
 [fzf](https://github.com/junegunn/fzf) (fuzzy lists) · [zoxide](https://github.com/ajeetdsouza/zoxide) (`z`) · [ripgrep](https://github.com/BurntSushi/ripgrep) (fast search) · [bat](https://github.com/sharkdp/bat) (syntax-highlighted previews) · [Neovim](https://neovim.io) (editor; `vim` opens it)
