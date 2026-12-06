@@ -28,19 +28,19 @@
 
   // Non-Prettier languages
   "[blade]": {
-    "editor.defaultFormatter": "shufo.vscode-blade-formatter",
+    "editor.defaultFormatter": "shufo.vscode-blade-formatter"
   },
   "[prisma]": {
-    "editor.defaultFormatter": "Prisma.prisma",
+    "editor.defaultFormatter": "Prisma.prisma"
   },
   "[dockerfile]": {
-    "editor.defaultFormatter": "ms-azuretools.vscode-containers",
+    "editor.defaultFormatter": "ms-azuretools.vscode-containers"
   },
   "[csharp]": {
-    "editor.defaultFormatter": "ms-dotnettools.csharp",
+    "editor.defaultFormatter": "ms-dotnettools.csharp"
   },
   "[c]": {
-    "editor.defaultFormatter": "ms-vscode.cpptools",
+    "editor.defaultFormatter": "ms-vscode.cpptools"
   },
   // cpptools uses clang-format; without a .clang-format file it falls back
   // to "Visual Studio" (4-space indent). Use 2 spaces everywhere instead.
@@ -58,11 +58,8 @@
     "*": false,
     "plaintext": false,
     "markdown": false,
-    "scminput": false,
+    "scminput": false
   },
-  "bitoAI.codeCompletion.enableAutoCompletion": true,
-  "bitoAI.codeCompletion.enableCommentToCode": true,
-  "bitoAI.codeCompletion.setAutoCompletionTriggerLogic": 250,
   "claudeCode.preferredLocation": "panel",
   "claudeCode.hideOnboarding": true,
   "chat.commandCenter.enabled": false,
@@ -112,5 +109,5 @@
   "update.showReleaseNotes": false,
   "git.openRepositoryInParentFolders": "always",
   "chat.titleBar.signIn.enabled": false,
-  "window.menuBarVisibility": "toggle",
+  "window.menuBarVisibility": "toggle"
 }
