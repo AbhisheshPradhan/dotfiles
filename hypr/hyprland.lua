@@ -377,4 +377,3 @@ hl.window_rule({
     float = true,
 })
 
-exec-once = waybar
