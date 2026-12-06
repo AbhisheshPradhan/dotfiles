@@ -58,6 +58,13 @@ setopt INTERACTIVE_COMMENTS   # allow # comments at the prompt
 # Emacs keymap. Without it, zsh switches to vi mode when $EDITOR is vim.
 bindkey -e
 
+# Neovim: the default editor, and `vim` opens it. `\vim` still runs plain vim.
+if command -v nvim >/dev/null 2>&1; then
+  export EDITOR=nvim
+  export VISUAL=nvim
+  alias vim='nvim'
+fi
+
 
 # -----------------------------------------------------------------------------
 # 4. OS-specific glue: `open`, and bat vs. batcat
