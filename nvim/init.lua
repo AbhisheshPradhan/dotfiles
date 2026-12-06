@@ -89,7 +89,7 @@ opt.rtp:prepend(lazypath)
 
 -- Languages to highlight. Add more names here (see :TSInstall <Tab>).
 local languages = {
-  "bash", "c", "css", "go", "html", "javascript", "json", "lua", "markdown",
+  "bash", "c", "c_sharp", "css", "go", "html", "javascript", "json", "lua", "markdown",
   "markdown_inline", "python", "rust", "toml", "tsx", "typescript", "vim",
   "vimdoc", "yaml",
 }
@@ -106,10 +106,12 @@ require("lazy").setup({
       require("nvim-treesitter").install(languages)
       -- In JS/TS, Tree-sitter labels `of` (for...of) as a loop keyword like
       -- `for`. Relabel it as an operator so it's blue while loops are red.
+      -- `new` shares a label with typeof/in/is; give it its own so it can be red.
       local extra_queries = {
-        javascript = '("of" @operator (#set! priority 105))',
-        typescript = '("of" @operator (#set! priority 105))',
-        tsx        = '("of" @operator (#set! priority 105))',
+        javascript = '("of" @operator (#set! priority 105)) ("new" @keyword.new (#set! priority 105))',
+        typescript = '("of" @operator (#set! priority 105)) ("new" @keyword.new (#set! priority 105))',
+        tsx        = '("of" @operator (#set! priority 105)) ("new" @keyword.new (#set! priority 105))',
+        c_sharp    = '("new" @keyword.new (#set! priority 105))',
       }
       local extended = {}
       local function extend_highlights(lang)
@@ -263,6 +265,11 @@ local highlights = {
   ["@keyword.import"]       = { fg = c.loop },
   ["@keyword.repeat"]       = { fg = c.loop },
   ["@keyword.coroutine"]    = { fg = c.loop, italic = true },
+  ["@keyword.new"]          = { fg = c.loop },
+  -- C#: types in blue, like keywords (JS/TS types stay cyan)
+  ["@type.c_sharp"]            = { fg = c.accent },
+  ["@type.builtin.c_sharp"]    = { fg = c.accent },
+  ["@type.definition.c_sharp"] = { fg = c.accent },
   ["@punctuation.special"]  = { fg = c.cyan },
   ["@tag"]                  = { fg = c.accent },
   ["@tag.attribute"]        = { fg = c.accent },
