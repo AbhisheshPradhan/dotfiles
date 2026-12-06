@@ -92,8 +92,30 @@ require("lazy").setup({
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter").install(languages)
+      -- In JS/TS, Tree-sitter labels `of` (for...of) as a loop keyword like
+      -- `for`. Relabel it as an operator so it's blue while loops are red.
+      local extra_queries = {
+        javascript = '("of" @operator (#set! priority 105))',
+        typescript = '("of" @operator (#set! priority 105))',
+        tsx        = '("of" @operator (#set! priority 105))',
+      }
+      local extended = {}
+      local function extend_highlights(lang)
+        if not lang or not extra_queries[lang] or extended[lang] then return end
+        local files = vim.treesitter.query.get_files(lang, "highlights")
+        if #files == 0 then return end -- parser not installed yet
+        local parts = {}
+        for _, file in ipairs(files) do
+          parts[#parts + 1] = table.concat(vim.fn.readfile(file), "\n")
+        end
+        parts[#parts + 1] = extra_queries[lang]
+        extended[lang] = pcall(vim.treesitter.query.set, lang, "highlights",
+          table.concat(parts, "\n"))
+      end
+
       vim.api.nvim_create_autocmd("FileType", {
         callback = function(args)
+          extend_highlights(vim.treesitter.language.get_lang(args.match))
           pcall(vim.treesitter.start, args.buf) -- skips languages with no parser
         end,
       })
@@ -138,11 +160,12 @@ local c = {
   line_nr   = "#3b4261",
   comment   = "#565f89",
   accent    = "#7aa2f7", -- keywords, tags, cursor (purple #a277ff in VS Code)
-  pink      = "#f694ff", -- loops, imports, HTML attributes
+  pink      = "#f694ff", -- imports, HTML attributes
   green     = "#61ffca", -- strings, numbers, constants
   orange    = "#ffca85", -- functions
   cyan      = "#82e2ff", -- types and classes
   red       = "#ff6767", -- errors
+  loop      = "#f7768e", -- for, while, do, continue (a soft red)
 }
 
 local highlights = {
@@ -177,7 +200,7 @@ local highlights = {
   Keyword      = { fg = c.accent },
   Statement    = { fg = c.accent },
   Conditional  = { fg = c.accent },
-  Repeat       = { fg = c.pink },
+  Repeat       = { fg = c.loop },
   Include      = { fg = c.pink },
   PreProc      = { fg = c.accent },
   StorageClass = { fg = c.accent },
@@ -207,7 +230,7 @@ local highlights = {
   ["@constructor"]          = { fg = c.cyan },
   ["@type.builtin"]         = { fg = c.cyan },
   ["@keyword.import"]       = { fg = c.pink },
-  ["@keyword.repeat"]       = { fg = c.pink },
+  ["@keyword.repeat"]       = { fg = c.loop },
   ["@keyword.coroutine"]    = { fg = c.pink, italic = true },
   ["@punctuation.special"]  = { fg = c.cyan },
   ["@tag"]                  = { fg = c.accent },
