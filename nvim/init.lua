@@ -32,8 +32,8 @@ opt.keymodel = { "startsel", "stopsel" } -- shifted keys start, plain keys stop
 opt.selection = "exclusive"              -- cursor sits between characters, like editors
 
 local word_keys = {
-  ["<C-S-Left>"] = "b", ["<C-S-Right>"] = "w",
-  ["<M-S-Left>"] = "b", ["<M-S-Right>"] = "w",
+  ["<C-S-Left>"] = "b", ["<C-S-Right>"] = "el",
+  ["<M-S-Left>"] = "b", ["<M-S-Right>"] = "el",
 }
 for key, motion in pairs(word_keys) do
   map("n", key, "v" .. motion, { desc = "Select by word" })
