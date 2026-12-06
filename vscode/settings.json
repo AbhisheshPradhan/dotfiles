@@ -110,5 +110,7 @@
   "extensions.ignoreRecommendations": true,
   "security.workspace.trust.enabled": false,
   "update.showReleaseNotes": false,
+  "git.openRepositoryInParentFolders": "always",
+  "chat.titleBar.signIn.enabled": false,
   "window.menuBarVisibility": "toggle",
 }

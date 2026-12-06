@@ -41,11 +41,12 @@ local menu        = "rofi -show drun -show-icons -display-drun Apps"
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
 --
--- hl.on("hyprland.start", function () 
+ hl.on("hyprland.start", function () 
 --   hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
---   hl.exec_cmd("waybar & hyprpaper & firefox")
--- end)
+  hl.exec_cmd("waybar")
+  hl.exec_cmd("ghostty")
+end)
 
 
 -------------------------------
@@ -375,3 +376,5 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+exec-once = waybar
