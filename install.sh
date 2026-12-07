@@ -7,12 +7,12 @@
 #    cd ~/.dotfiles && ./install.sh
 #
 #  What it does (you can safely run it more than once):
-#    1. Installs zsh, fzf, zoxide, ripgrep, bat, neovim (apt / dnf / pacman / zypper / brew)
+#    1. Installs zsh, fzf, zoxide, ripgrep, bat, neovim tmux (apt / dnf / pacman / zypper / brew)
 #       and the JetBrains Mono font
 #    2. Fixes distro quirks (batcat -> bat, fzf too old for `fzf --zsh`)
 #    3. Backs up any existing ~/.zshrc and symlinks ~/.dotfiles/zshrc in its place
 #    4. Offers to make zsh your login shell
-#    5. Links VS Code, Ghostty and Neovim config, and installs VS Code extensions
+#    5. Links VS Code, Ghostty and neovim tmux config, and installs VS Code extensions
 #       (install the apps yourself; missing apps/files are skipped)
 #
 #  Config files are symlinked, so keep this folder: edits you make to them
@@ -43,24 +43,24 @@ install_packages() {
     Darwin)
       have brew || die "Homebrew not found. Install it from https://brew.sh first."
       info "Installing packages with Homebrew"
-      brew install zsh fzf zoxide ripgrep bat neovim tree-sitter-cli prettier
+      brew install zsh fzf zoxide ripgrep bat neovim tmux tree-sitter-cli prettier
       ;;
     Linux)
       if have apt-get; then
         info "Installing packages with apt"
         $SUDO apt-get update
-        $SUDO apt-get install -y zsh fzf ripgrep bat neovim git curl xdg-utils
+        $SUDO apt-get install -y zsh fzf ripgrep bat neovim tmux git curl xdg-utils
         # zoxide is missing from some older Debian/Ubuntu releases.
         $SUDO apt-get install -y zoxide || warn "zoxide not in apt; will use its official installer"
       elif have dnf; then
         info "Installing packages with dnf"
-        $SUDO dnf install -y zsh fzf ripgrep bat zoxide neovim git curl xdg-utils
+        $SUDO dnf install -y zsh fzf ripgrep bat zoxide neovim tmux git curl xdg-utils
       elif have pacman; then
         info "Installing packages with pacman"
-        $SUDO pacman -Syu --needed --noconfirm zsh fzf ripgrep bat zoxide neovim tree-sitter-cli gcc prettier git curl xdg-utils
+        $SUDO pacman -Syu --needed --noconfirm zsh fzf ripgrep bat zoxide neovim tmux tree-sitter-cli gcc prettier git curl xdg-utils
       elif have zypper; then
         info "Installing packages with zypper"
-        $SUDO zypper install -y zsh fzf ripgrep bat zoxide neovim git curl xdg-utils
+        $SUDO zypper install -y zsh fzf ripgrep bat zoxide neovim tmux git curl xdg-utils
       else
         die "No supported package manager found (apt, dnf, pacman, zypper)."
       fi
@@ -189,6 +189,7 @@ link_app_configs() {
   link_config vscode/keybindings.json "$vscode_dir/keybindings.json"
   link_config ghostty/config.ghostty   "$HOME/.config/ghostty/config.ghostty"
   link_config nvim "$HOME/.config/nvim"
+  link_config tmux.conf "$HOME/.config/tmux/tmux.conf:wq"
   link_config prettierrc              "$HOME/.prettierrc"
 
   local ext_list="$DOTFILES_DIR/vscode/extensions.txt"
