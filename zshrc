@@ -54,6 +54,7 @@ setopt HIST_IGNORE_SPACE      # a leading space keeps a command out of history
 setopt HIST_REDUCE_BLANKS
 setopt AUTO_CD                # type a directory name to cd into it
 setopt INTERACTIVE_COMMENTS   # allow # comments at the prompt
+autoload -Uz compinit && compinit
 
 # Emacs keymap. Without it, zsh switches to vi mode when $EDITOR is vim.
 bindkey -e
