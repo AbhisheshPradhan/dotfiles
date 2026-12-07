@@ -189,7 +189,7 @@ link_app_configs() {
   link_config vscode/keybindings.json "$vscode_dir/keybindings.json"
   link_config ghostty/config.ghostty   "$HOME/.config/ghostty/config.ghostty"
   link_config nvim "$HOME/.config/nvim"
-  link_config tmux.conf "$HOME/.config/tmux/tmux.conf:wq"
+  link_config tmux.conf "$HOME/.config/tmux/tmux.conf"
   link_config prettierrc              "$HOME/.prettierrc"
 
   local ext_list="$DOTFILES_DIR/vscode/extensions.txt"
