@@ -132,6 +132,7 @@ do
   vim.o.expandtab = true
   vim.o.shiftwidth = 2
   vim.o.tabstop = 2
+vim.o.guicursor = 'n-v-c-sm:block-blinkon500-blinkoff500,i-ci-ve:ver25-blinkon500-blinkoff500,r-cr-o:hor20'
 
   -- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
   vim.o.ignorecase = true
