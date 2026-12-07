@@ -2,7 +2,7 @@
 // Uses the cursor colour from Ghostty's config (cursor-color).
 
 const float GLOW_SIZE = 12.0;     // how far the glow spreads, in pixels
-const float GLOW_STRENGTH = 0.45; // 0.0 = off, 1.0 = very bright
+const float GLOW_STRENGTH = 0.25; // 0.0 = off, 1.0 = very bright
 
 float sdBox(vec2 p, vec2 halfSize) {
     vec2 d = abs(p) - halfSize;
