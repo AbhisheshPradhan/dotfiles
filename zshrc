@@ -112,12 +112,12 @@ _RG_SKIP=(
 )
 
 # Every file under the current folder (respects .gitignore).
-_list_files() {
+__list_files() {
   rg --files --hidden --follow "${_RG_SKIP[@]}" 2>/dev/null
 }
 
 # Every folder under the current folder (skips hidden ones and node_modules).
-_list_folders() {
+__list_folders() {
   find . -mindepth 1 \( -name '.*' -o -name node_modules -o -path ./Library \) -prune \
          -o -type d -print 2>/dev/null | cut -c3-
 }
@@ -187,14 +187,14 @@ _pick_file() {
   local out key file dir
 
   if [[ -n $BUFFER ]]; then
-    file=$(_list_files | fzf --header 'Enter: paste path · Esc: cancel' \
+    file=$(__list_files | fzf --header 'Enter: paste path · Esc: cancel' \
              --preview "$_FILE_PREVIEW" --preview-window "$_PREVIEW_WINDOW")
     [[ -n $file ]] && LBUFFER+="${(q)file} "
     zle reset-prompt
     return
   fi
 
-  out=$(_list_files | fzf --expect=ctrl-e,ctrl-g \
+  out=$(__list_files | fzf --expect=ctrl-e,ctrl-g \
           --header 'Enter: open · Ctrl+E: vim · Ctrl+G: go to its folder' \
           --preview "$_FILE_PREVIEW" --preview-window "$_PREVIEW_WINDOW")
   key=${out%%$'\n'*}         # which key was pressed (empty = Enter)
@@ -226,14 +226,14 @@ _pick_folder() {
   local dir
 
   if [[ -n $BUFFER ]]; then
-    dir=$(_list_folders | fzf --header 'Enter: paste path · Esc: cancel' \
+    dir=$(__list_folders | fzf --header 'Enter: paste path · Esc: cancel' \
             --preview "$_FOLDER_PREVIEW" --preview-window "$_PREVIEW_WINDOW")
     [[ -n $dir ]] && LBUFFER+="${(q)dir} "
     zle reset-prompt
     return
   fi
 
-  dir=$(_list_folders | fzf --header 'Enter: go there · Esc: cancel' \
+  dir=$(__list_folders | fzf --header 'Enter: go there · Esc: cancel' \
           --preview "$_FOLDER_PREVIEW" --preview-window "$_PREVIEW_WINDOW")
   if [[ -z $dir ]]; then
     zle reset-prompt
