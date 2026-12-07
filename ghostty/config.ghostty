@@ -79,4 +79,5 @@ cursor-color = #00f5ff
 cursor-text = #000000
 cursor-style-blink = true
 custom-shader = ~/.dotfiles/ghostty/shaders/cursor_warp.glsl
+custom-shader = ~/.dotfiles/ghostty/shaders/cursor_glow.glsl
 
