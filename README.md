@@ -1,6 +1,6 @@
 # dotfiles
 
-My minimal terminal setup for **zsh** on macOS and Linux. Everyday commands (`ls`, `cd`, `mkdir`, `touch`, `open`) stay the same. On top of them, a few keys find files and folders fast.
+My keyboard-first setup for **zsh**, **tmux**, **Neovim** and **Ghostty** on macOS and Linux, plus **Hyprland** on my Arch desktop. Everyday commands (`ls`, `cd`, `mkdir`, `touch`, `open`) stay the same. On top of them, a few keys find files and folders fast.
 
 ## Install
 
@@ -9,11 +9,11 @@ git clone https://github.com/AbhisheshPradhan/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles && ./install.sh
 ```
 
-The installer installs the tools, backs up any existing `~/.zshrc`, and links `~/.zshrc` to `~/.dotfiles/zshrc`. It links your VS Code, Ghostty and Neovim config the same way. Then open a new terminal, or run `exec zsh`.
+The installer installs the tools, backs up any existing `~/.zshrc`, and links `~/.zshrc` to `~/.dotfiles/zshrc`. It links the other configs (Neovim, tmux, Ghostty, VS Code, and on Linux Hyprland, rofi and Waybar) the same way. Then open a new terminal, or run `exec zsh`.
 
-Keep `~/.dotfiles`: your config files point into it. Any change you make (in `~/.zshrc` or VS Code's settings screen) lands in the repo, so `git commit` and `git push` back it up.
+Keep `~/.dotfiles`: your config files point into it. Any change you make lands in the repo, so `git commit` and `git push` back it up. On another machine, `git pull` picks it up.
 
-## What you get
+## Shell (zsh)
 
 | Keys / command | Does                                |
 | -------------- | ----------------------------------- |
@@ -37,21 +37,95 @@ Inside a list:
 
 To build the habit, see [PRACTICE.md](PRACTICE.md).
 
+## tmux
+
+The prefix is **Ctrl+Space** (press it, let go, then the next key). Everything else is tmux's default keys.
+
+| Keys / command        | Does                                             |
+| --------------------- | ------------------------------------------------ |
+| `tmux`                | Start a session in the current folder            |
+| `tmux a`              | Go back to your last session                     |
+| prefix `%`            | Split left/right                                 |
+| **Ctrl+h / Ctrl+l**   | Move between panes and Neovim splits (no prefix) |
+| prefix `z`            | Zoom a pane, and back                            |
+| prefix `d`            | Leave; everything keeps running                  |
+| prefix `Ctrl+l`       | Clear the shell (Ctrl+l alone moves right)       |
+| prefix `r`            | Reload `tmux.conf`                               |
+
+Sessions live on the machine that runs them. Over SSH, run tmux on the remote machine: close the connection, reconnect, `tmux a`, and you're back where you left off.
+
 ## Neovim
 
-`vim` opens Neovim, and it's the default editor (`$EDITOR`).
+`vim` opens Neovim, and it's the default editor (`$EDITOR`). The config is [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim) with a few changes, on purpose, so most of what you learn is stock Neovim.
 
-Editing is standard Vim: `v`/`V` to select, `ciw` to change a word, `u` to undo. Arrow keys are disabled in Normal mode to build the `hjkl` habit.
+| Keys          | Does                       |
+| ------------- | -------------------------- |
+| `Space sf`    | Find a file                |
+| `Space sg`    | Search the project         |
+| `Space Space` | Switch between open files  |
+| `grd`         | Go to definition           |
+| `Ctrl+o`      | Jump back                  |
+| `grr`         | List references            |
+| `grn`         | Rename everywhere          |
+| `gra`         | Code actions (quick fixes) |
+| `K`           | Hover docs                 |
+| `Space f`     | Format without saving      |
+
+Press **Space** and wait to see every leader key.
+
+**Language servers:** `clangd` for C and `tsc` (TypeScript 7) for JavaScript and TypeScript. Mason installs them, and the formatters, the first time you open Neovim.
+
+**Format on save:** C (clang-format), C# (csharpier), and JS, TS, JSON, CSS, HTML, Markdown and YAML (Prettier, the same as VS Code). Prettier's default settings live in `prettierrc` (linked to `~/.prettierrc`); a project's own `.prettierrc` wins over it.
+
+**Other changes from kickstart:** 2-space indent, a blinking cursor, arrow keys disabled in Normal mode to build the `hjkl` habit, and [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) for Ctrl+h/j/k/l. Extra plugins go in `nvim/lua/custom/plugins/`.
+
+**Plugins** use Neovim's built-in plugin manager and install themselves the first time you open Neovim. `nvim/nvim-pack-lock.json` pins their versions so every machine gets the same ones.
+
+**Colours** are in `nvim/lua/aura.lua`: my VS Code theme (Aura Dracula Spirit Soft) on a black background, with blue syntax and a teal interface.
 
 Copying uses the system clipboard. Over SSH it lands on the machine you're typing on.
 
-Syntax highlighting uses Tree-sitter with my VS Code theme (Aura Dracula Spirit Soft) on a black background, with blue in place of its purple. Plugins install themselves the first time you open Neovim (`:Lazy` shows them). The colours are at the bottom of `nvim/init.lua`.
+## Ghostty
 
-Saving a JS, TS, JSON, CSS, HTML, Markdown or YAML file formats it with Prettier, the same as VS Code. **Space+F** formats without saving. Prettier's default settings live in `prettierrc` (linked to `~/.prettierrc`); a project's own `.prettierrc` wins over it.
+Black background, JetBrains Mono, and a neon blinking cursor (`#00f5ff`) with two shaders in `ghostty/shaders/`:
+
+- `cursor_warp.glsl`: a trail when the cursor jumps (from [sahaj-b/ghostty-cursor-shaders](https://github.com/sahaj-b/ghostty-cursor-shaders), MIT)
+- `cursor_glow.glsl`: a soft glow around the cursor. `GLOW_STRENGTH` and `GLOW_SIZE` at the top tune it
+
+Shaders run on the GPU, so they don't slow typing. Restart Ghostty after changing them.
+
+## Moving around
+
+The same four keys work at every level:
+
+| Level                     | Move left/down/up/right |
+| ------------------------- | ----------------------- |
+| Windows (Hyprland)        | **Super** + h/j/k/l     |
+| tmux panes, Neovim splits | **Ctrl** + h/j/k/l      |
+| Text                      | h/j/k/l                 |
+
+## Linux desktop (Arch + Hyprland)
+
+Caps Lock is Escape. Alt and Super are swapped, so **Super is the key next to Space**.
+
+| Keys                        | Does                                  |
+| --------------------------- | ------------------------------------- |
+| **Super+Space**             | App launcher (rofi)                   |
+| **Super+Enter**             | Terminal (Ghostty)                    |
+| **Super+Q**                 | Close window                          |
+| **Super+h/j/k/l**           | Focus window                          |
+| **Super+Shift+h/j/k/l**     | Swap window                           |
+| **Super+T**                 | Flip split direction                  |
+| **Super+V**                 | Float / unfloat window                |
+| **F1–F4**                   | Switch workspace                      |
+| **Super+Shift+1–4**         | Move window to workspace              |
+| **Super+1–9**               | Sends Alt+1–9 to the app (tab switch) |
+
+The colours match: teal (`#1ae5cc`) for the active window border, tmux, rofi and Neovim's interface.
 
 ## Tools
 
-[fzf](https://github.com/junegunn/fzf) (fuzzy lists) · [zoxide](https://github.com/ajeetdsouza/zoxide) (`z`) · [ripgrep](https://github.com/BurntSushi/ripgrep) (fast search) · [bat](https://github.com/sharkdp/bat) (syntax-highlighted previews) · [Neovim](https://neovim.io) (editor; `vim` opens it)
+[fzf](https://github.com/junegunn/fzf) (fuzzy lists) · [zoxide](https://github.com/ajeetdsouza/zoxide) (`z`) · [ripgrep](https://github.com/BurntSushi/ripgrep) (fast search) · [bat](https://github.com/sharkdp/bat) (syntax-highlighted previews) · [tmux](https://github.com/tmux/tmux) (sessions and panes) · [Neovim](https://neovim.io) (editor; `vim` opens it)
 
 ## Machine-specific settings
 
@@ -59,14 +133,18 @@ Paths, API keys and prompt tweaks for one machine go in `~/.zshrc.local`. It loa
 
 ## Files
 
-| File                     | Purpose                                                                                                                            |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `zshrc`                  | The shell config (linked to `~/.zshrc`)                                                                                            |
-| `install.sh`             | One-time setup script                                                                                                              |
-| `PRACTICE.md`            | Short exercises and cheat sheet                                                                                                    |
-| `vscode/`                | VS Code `settings.json`, `keybindings.json` (linked into VS Code's settings folder) and `extensions.txt` (installed by the script) |
-| `ghostty/config.ghostty` | Ghostty config (linked to `~/.config/ghostty/config.ghostty`)                                                                      |
-| `nvim/init.lua`          | Neovim config (linked to `~/.config/nvim/init.lua`)                                                                                |
-| `prettierrc`             | Default Prettier settings for VS Code and Neovim (linked to `~/.prettierrc`)                                                       |
+| File / folder            | Purpose                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------- |
+| `zshrc`                  | Shell config (linked to `~/.zshrc`)                                              |
+| `install.sh`             | One-time setup script                                                            |
+| `PRACTICE.md`            | Short exercises and cheat sheet                                                  |
+| `tmux.conf`              | tmux config (linked to `~/.config/tmux/tmux.conf`)                               |
+| `nvim/`                  | Neovim config (linked to `~/.config/nvim`)                                       |
+| `ghostty/`               | Ghostty config and cursor shaders (`config.ghostty` → `~/.config/ghostty/`)      |
+| `hypr/hyprland.lua`      | Hyprland config, Linux only (linked to `~/.config/hypr/hyprland.lua`)            |
+| `rofi/config.rasi`       | App launcher, Linux only (linked to `~/.config/rofi/config.rasi`)                |
+| `waybar/`                | Status bar, Linux only (linked to `~/.config/waybar`)                            |
+| `vscode/`                | VS Code `settings.json` and `extensions.txt` (installed by the script)           |
+| `prettierrc`             | Default Prettier settings for VS Code and Neovim (linked to `~/.prettierrc`)     |
 
 Install VS Code and Ghostty yourself first; the script only links their config. To refresh the extension list: `code --list-extensions > ~/.dotfiles/vscode/extensions.txt`
