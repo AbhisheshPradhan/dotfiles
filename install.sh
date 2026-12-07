@@ -188,7 +188,7 @@ link_app_configs() {
   link_config vscode/settings.json    "$vscode_dir/settings.json"
   link_config vscode/keybindings.json "$vscode_dir/keybindings.json"
   link_config ghostty/config.ghostty   "$HOME/.config/ghostty/config.ghostty"
-  link_config nvim/init.lua           "$HOME/.config/nvim/init.lua"
+  link_config nvim "$HOME/.config/nvim"
   link_config prettierrc              "$HOME/.prettierrc"
 
   local ext_list="$DOTFILES_DIR/vscode/extensions.txt"
