@@ -94,7 +94,7 @@ install_desktop() {
   info "Installing the Hyprland desktop with pacman"
   $SUDO pacman -S --needed --noconfirm hyprland hyprlock hypridle hyprpolkitagent waybar rofi \
     ghostty playerctl xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm xorg-server \
-    xorg-xrandr imagemagick
+    xorg-xrandr imagemagick ttf-jetbrains-mono-nerd
 
   # Turn on SDDM only if no other login screen (gdm, greetd...) is enabled, and only if asked
   if systemctl is-enabled display-manager.service >/dev/null 2>&1; then
