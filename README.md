@@ -35,7 +35,7 @@ Inside a list:
 | **Ctrl+G** | Go to the file's folder                                                            |
 | **Esc**    | Cancel                                                                             |
 
-To build the habit, see [PRACTICE.md](PRACTICE.md).
+The everyday keys for the shell, tmux and Neovim are on one page: [CHEATSHEET.md](CHEATSHEET.md).
 
 ## tmux
 
@@ -122,7 +122,11 @@ Caps Lock is Escape. Alt and Super are swapped, so **Super is the key next to Sp
 | **Super+1–9**               | Sends Alt+1–9 to the app (tab switch) |
 | **Ctrl+Super+Q**            | Lock the screen (same keys as the Mac) |
 
-**Lock screen** (hyprlock): your desktop blurred behind a big teal clock, the date, and the password box. The box turns red on a wrong password and amber when Caps Lock is on; whatever's playing shows at the bottom. hypridle locks after 10 minutes idle and turns the screens off a minute later. Arch locks you out for 10 minutes after 3 wrong passwords; `faillock --reset` clears it (over SSH works).
+**Lock screen** (hyprlock): the wallpaper, blurred, behind a white clock and date, with a teal password box. The box goes white while it checks, red on a wrong password and amber when Caps Lock is on. hypridle locks after 10 minutes idle and turns the screen off a minute later. Arch locks you out for 10 minutes after 3 wrong passwords; `sudo faillock --user $USER --reset` clears it (works over SSH).
+
+**Login screen** (SDDM, `hypr-lock` theme): made to match the lock screen, with Restart and Shut down at the bottom right. It also unlocks your password vault (gnome-keyring). Preview it without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/hypr-lock`.
+
+**Monitors** run at their highest refresh rate (`mode = "highrr"`), and the login screen matches it.
 
 
 The colours match: teal (`#1ae5cc`) for the active window border, tmux, rofi and Neovim's interface.
@@ -143,13 +147,16 @@ On Linux, Hyprland settings for one machine go in `~/.config/hypr/machine.lua` (
 | ------------------------ | -------------------------------------------------------------------------------- |
 | `zshrc`                  | Shell config (linked to `~/.zshrc`)                                              |
 | `install.sh`             | One-time setup script                                                            |
-| `PRACTICE.md`            | Short exercises and cheat sheet                                                  |
+| `CHEATSHEET.md`          | The everyday keys on one page                                                    |
 | `tmux.conf`              | tmux config (linked to `~/.config/tmux/tmux.conf`)                               |
 | `nvim/`                  | Neovim config (linked to `~/.config/nvim`)                                       |
 | `ghostty/`               | Ghostty config and cursor shaders (`config.ghostty` → `~/.config/ghostty/`)      |
 | `hypr/hyprland.lua`      | Hyprland config, Linux only (linked to `~/.config/hypr/hyprland.lua`)            |
 | `hypr/hyprlock.conf`     | Lock screen (linked to `~/.config/hypr/hyprlock.conf`)                           |
 | `hypr/hypridle.conf`     | Idle lock and screen-off timers (linked to `~/.config/hypr/hypridle.conf`)       |
+| `hypr/machine.example.lua` | Format for `~/.config/hypr/machine.lua` (per-machine Hyprland settings)        |
+| `sddm/`                  | Login screen theme, refresh-rate script and SDDM settings (installed by the script) |
+| `wallpapers/`            | Wallpaper used by the lock and login screens                                     |
 | `rofi/config.rasi`       | App launcher, Linux only (linked to `~/.config/rofi/config.rasi`)                |
 | `waybar/`                | Status bar, Linux only (linked to `~/.config/waybar`)                            |
 | `vscode/`                | VS Code `settings.json` and `extensions.txt` (installed by the script)           |
