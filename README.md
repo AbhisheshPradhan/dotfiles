@@ -124,7 +124,6 @@ Caps Lock is Escape. Alt and Super are swapped, so **Super is the key next to Sp
 
 **Lock screen** (hyprlock): your desktop blurred behind a big teal clock, the date, and the password box. The box turns red on a wrong password and amber when Caps Lock is on; whatever's playing shows at the bottom. hypridle locks after 10 minutes idle and turns the screens off a minute later. Arch locks you out for 10 minutes after 3 wrong passwords; `faillock --reset` clears it (over SSH works).
 
-**Removing GNOME:** `hypr/remove-gnome.sh` installs what GNOME was quietly providing (lock screen, polkit agent, portals), swaps the GDM login screen for greetd + tuigreet, and then removes GNOME, keeping Nautilus and the keyring. pacman lists what it will remove and asks first. Reboot afterwards.
 
 The colours match: teal (`#1ae5cc`) for the active window border, tmux, rofi and Neovim's interface.
 
@@ -149,7 +148,6 @@ Paths, API keys and prompt tweaks for one machine go in `~/.zshrc.local`. It loa
 | `hypr/hyprland.lua`      | Hyprland config, Linux only (linked to `~/.config/hypr/hyprland.lua`)            |
 | `hypr/hyprlock.conf`     | Lock screen (linked to `~/.config/hypr/hyprlock.conf`)                           |
 | `hypr/hypridle.conf`     | Idle lock and screen-off timers (linked to `~/.config/hypr/hypridle.conf`)       |
-| `hypr/remove-gnome.sh`   | One-time: remove GNOME, set up the greetd login screen                           |
 | `rofi/config.rasi`       | App launcher, Linux only (linked to `~/.config/rofi/config.rasi`)                |
 | `waybar/`                | Status bar, Linux only (linked to `~/.config/waybar`)                            |
 | `vscode/`                | VS Code `settings.json` and `extensions.txt` (installed by the script)           |
