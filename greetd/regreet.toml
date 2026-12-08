@@ -1,0 +1,20 @@
+# ReGreet: the login screen. Installed to /etc/greetd/regreet.toml
+[background]
+path = "/usr/share/backgrounds/wall2-login.jpg"
+fit  = "Cover"
+
+[GTK]
+application_prefer_dark_theme = true
+font_name = "JetBrains Mono 13"
+
+[commands]
+reboot   = [ "systemctl", "reboot" ]
+poweroff = [ "systemctl", "poweroff" ]
+
+[appearance]
+greeting_msg = "Welcome back"
+
+[widget.clock]
+format      = "%-I:%M"
+resolution  = "500ms"
+label_width = 150
