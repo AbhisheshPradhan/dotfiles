@@ -1,0 +1,41 @@
+/* ReGreet styling, to match the lock screen. Installed to /etc/greetd/regreet.css */
+* { font-family: "JetBrains Mono"; }
+
+/* Login panel and clock: dark glass instead of grey */
+frame.background {
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+label { color: #e8e8e8; }
+
+/* Inputs: rounded, teal outline */
+entry {
+  border-radius: 999px;
+  border: 2px solid #1ae5cc;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  padding: 4px 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+entry:focus-within { border-color: #00f5ff; }
+
+/* Buttons */
+button {
+  border-radius: 10px;
+  border: none;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8e8e8;
+}
+button.suggested-action { background: #1ae5cc; color: #000000; }
+
+/* Reboot / Power Off: quiet until hovered */
+button.destructive-action {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  padding: 4px 10px;
+}
+button.destructive-action:hover { color: #ffffff; background: rgba(255, 255, 255, 0.10); }
