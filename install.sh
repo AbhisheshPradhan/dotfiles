@@ -172,6 +172,8 @@ link_app_configs() {
   # Linux desktop (Hyprland + rofi)
   if [[ "$(uname -s)" == Linux ]]; then
     link_config hypr/hyprland.lua "$HOME/.config/hypr/hyprland.lua"
+    link_config hypr/hyprlock.conf "$HOME/.config/hypr/hyprlock.conf"
+    link_config hypr/hypridle.conf "$HOME/.config/hypr/hypridle.conf"
     link_config rofi/config.rasi  "$HOME/.config/rofi/config.rasi"
     link_config waybar            "$HOME/.config/waybar"
   fi		
