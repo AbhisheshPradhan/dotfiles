@@ -9,7 +9,7 @@ git clone https://github.com/AbhisheshPradhan/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles && ./install.sh
 ```
 
-The installer installs the tools, backs up any existing `~/.zshrc`, and links `~/.zshrc` to `~/.dotfiles/zshrc`. It links the other configs (Neovim, tmux, Ghostty, VS Code, and on Linux Hyprland, rofi and Waybar) the same way. Then open a new terminal, or run `exec zsh`.
+The installer installs the tools, backs up any existing `~/.zshrc`, and links `~/.zshrc` to `~/.dotfiles/zshrc`. It links the other configs (Neovim, tmux, Ghostty, VS Code, and on Linux Hyprland, rofi and Waybar) the same way, and adds the git aliases in `gitconfig` to your `~/.gitconfig` (with `include.path`, so your name and email stay). On Arch it also installs the desktop: Hyprland, hyprlock, hypridle, Waybar, rofi, Ghostty, SDDM and the fonts. If no login screen is enabled yet, it asks before turning on SDDM. Then open a new terminal, or run `exec zsh`.
 
 Keep `~/.dotfiles`: your config files point into it. Any change you make lands in the repo, so `git commit` and `git push` back it up. On another machine, `git pull` picks it up.
 
@@ -124,12 +124,14 @@ Caps Lock is Escape. Alt and Super are swapped, so **Super is the key next to Sp
 
 **Lock screen** (hyprlock): the wallpaper, blurred, behind a white clock and date, with a teal password box. The box goes white while it checks, red on a wrong password and amber when Caps Lock is on. hypridle locks after 10 minutes idle and turns the screen off a minute later. Arch locks you out for 10 minutes after 3 wrong passwords; `sudo faillock --user $USER --reset` clears it (works over SSH).
 
-**Login screen** (SDDM, `hypr-lock` theme): made to match the lock screen, with Restart and Shut down at the bottom right. It also unlocks your password vault (gnome-keyring). Preview it without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/hypr-lock`.
+**Login screen** (SDDM, `hypr-lock` theme): made to match the lock screen, with Restart and Shut down at the bottom right. It also unlocks your password vault (gnome-keyring). The first login picks the user who ran `install.sh`; after that, SDDM remembers the last user. Preview it without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/hypr-lock`.
+
+**Waybar** (top bar): white text on dark pills; the current workspace is teal. It reloads by itself when you save `waybar/style.css`; after changing `config.jsonc`, run `pkill -SIGUSR2 waybar`.
 
 **Monitors** run at their highest refresh rate (`mode = "highrr"`), and the login screen matches it.
 
 
-The colours match: teal (`#1ae5cc`) for the active window border, tmux, rofi and Neovim's interface.
+The colours match: teal (`#1ae5cc`) for the active window border, tmux, rofi, Waybar's current workspace and Neovim's interface.
 
 ## Tools
 
@@ -161,5 +163,6 @@ On Linux, Hyprland settings for one machine go in `~/.config/hypr/machine.lua` (
 | `waybar/`                | Status bar, Linux only (linked to `~/.config/waybar`)                            |
 | `vscode/`                | VS Code `settings.json` and `extensions.txt` (installed by the script)           |
 | `prettierrc`             | Default Prettier settings for VS Code and Neovim (linked to `~/.prettierrc`)     |
+| `gitconfig`              | git aliases, e.g. `git t` for a log graph (included from `~/.gitconfig`)         |
 
-Install VS Code and Ghostty yourself first; the script only links their config. To refresh the extension list: `code --list-extensions > ~/.dotfiles/vscode/extensions.txt`
+Install VS Code (and Ghostty, except on Arch) yourself first; the script only links their config. To refresh the extension list: `code --list-extensions > ~/.dotfiles/vscode/extensions.txt`
