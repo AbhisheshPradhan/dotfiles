@@ -215,6 +215,8 @@ setup_login_screen() {
   info "Installing the hypr-lock SDDM theme"
   $SUDO rm -rf /usr/share/sddm/themes/hypr-lock
   $SUDO cp -r "$DOTFILES_DIR/sddm/hypr-lock" /usr/share/sddm/themes/
+  # First login (before SDDM remembers anyone) defaults to whoever ran this script
+  $SUDO sed -i "s/^defaultUser=.*/defaultUser=$USER/" /usr/share/sddm/themes/hypr-lock/theme.conf
   $SUDO install -Dm755 "$DOTFILES_DIR/sddm/Xsetup" /usr/local/share/sddm/Xsetup
   $SUDO install -Dm644 "$DOTFILES_DIR/sddm/sddm.conf.d/hypr-lock.conf" /etc/sddm.conf.d/hypr-lock.conf
   have xrandr || warn "xrandr missing: install xorg-xrandr for the login screen refresh rate"

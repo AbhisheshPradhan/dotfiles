@@ -13,7 +13,7 @@ Rectangle {
     readonly property color teal: "#1ae5cc"
     readonly property string fontName: config.font
 
-    // Log in as the last user (or abhi), into plain Hyprland
+    // Log in as the last user (or the one install.sh set), into plain Hyprland
     property string userName: userModel.lastUser !== "" ? userModel.lastUser : config.defaultUser
     property int sessionIndex: sessionModel.lastIndex
     property bool checking: false
