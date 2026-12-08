@@ -208,6 +208,27 @@ link_app_configs() {
 }
 
 # -----------------------------------------------------------------------------
+# 6. Login screen (SDDM + hypr-lock theme), Linux only, if SDDM is installed
+# -----------------------------------------------------------------------------
+setup_login_screen() {
+  [[ "$(uname -s)" == Linux ]] && have sddm || return 0
+  info "Installing the hypr-lock SDDM theme"
+  $SUDO rm -rf /usr/share/sddm/themes/hypr-lock
+  $SUDO cp -r "$DOTFILES_DIR/sddm/hypr-lock" /usr/share/sddm/themes/
+  $SUDO install -Dm755 "$DOTFILES_DIR/sddm/Xsetup" /usr/local/share/sddm/Xsetup
+  $SUDO install -Dm644 "$DOTFILES_DIR/sddm/sddm.conf.d/hypr-lock.conf" /etc/sddm.conf.d/hypr-lock.conf
+  have xrandr || warn "xrandr missing: install xorg-xrandr for the login screen refresh rate"
+  # Blurred, dimmed wallpaper for the login screen (it can't read your home folder)
+  if [[ ! -f /usr/share/backgrounds/wall2-login.jpg ]] && have magick; then
+    $SUDO magick "$DOTFILES_DIR/wallpapers/wall2.png" -resize 2560x -blur 0x8 -evaluate multiply 0.6 \
+      -brightness-contrast 0x-10 -quality 92 /usr/share/backgrounds/wall2-login.jpg
+  fi
+  # Per-machine Hyprland settings file (not in git), from the example
+  mkdir -p "$HOME/.config/hypr"
+  [[ -e "$HOME/.config/hypr/machine.lua" ]] || cp "$DOTFILES_DIR/hypr/machine.example.lua" "$HOME/.config/hypr/machine.lua"
+}
+
+# -----------------------------------------------------------------------------
 main() {
   [[ -f "$DOTFILES_DIR/zshrc" ]] || die "zshrc not found in $DOTFILES_DIR"
 
@@ -217,6 +238,7 @@ main() {
   link_file "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
   set_default_shell
   link_app_configs
+  setup_login_screen
 
   echo
   info "Done. Start a new terminal, or run:  exec zsh"

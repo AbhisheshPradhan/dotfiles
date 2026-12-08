@@ -17,7 +17,7 @@
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
     output   = "",
-    mode     = "preferred",
+    mode     = "highrr",    -- highest refresh rate; override per machine in ~/.config/hypr/machine.lua
     position = "auto",
     scale    = "auto",
 })
@@ -380,3 +380,15 @@ hl.window_rule({
     float = true,
 })
 
+
+
+---------------------------
+---- THIS MACHINE ONLY ----
+---------------------------
+
+-- ~/.config/hypr/machine.lua is for settings that differ per machine (e.g. a monitor
+-- that needs an exact mode). It isn't in git. Loaded last, so it overrides the above.
+local ok, err = pcall(require, "machine")
+if not ok and not tostring(err):find("module 'machine' not found", 1, true) then
+    error(err)
+end
