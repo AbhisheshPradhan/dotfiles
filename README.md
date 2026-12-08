@@ -135,6 +135,8 @@ The colours match: teal (`#1ae5cc`) for the active window border, tmux, rofi and
 
 Paths, API keys and prompt tweaks for one machine go in `~/.zshrc.local`. It loads automatically and is **not** part of this repo, so secrets never end up on GitHub.
 
+On Linux, Hyprland settings for one machine go in `~/.config/hypr/machine.lua` (also not in the repo; `hypr/machine.example.lua` shows the format). Monitors run at their highest refresh rate automatically (`mode = "highrr"`); use this file only for a monitor that needs an exact mode.
+
 ## Files
 
 | File / folder            | Purpose                                                                          |

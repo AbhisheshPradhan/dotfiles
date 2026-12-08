@@ -1,0 +1,3 @@
+-- Settings for this machine only (not in git). Loaded at the end of hyprland.lua.
+-- Example: force an exact monitor mode instead of the automatic "highrr":
+-- hl.monitor({ output = "DP-1", mode = "2560x1440@144", position = "auto", scale = "auto" })
