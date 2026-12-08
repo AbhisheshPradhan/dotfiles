@@ -45,6 +45,8 @@ local menu        = "rofi -show drun -show-icons -display-drun Apps"
 --   hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
   hl.exec_cmd("waybar")
+  hl.exec_cmd("hypridle")                           -- idle lock + screen off (hypr/hypridle.conf)
+  hl.exec_cmd("systemctl --user start hyprpolkitagent") -- password prompts for apps (GNOME used to do this)
   hl.exec_cmd("ghostty")
 end)
 
@@ -274,6 +276,7 @@ hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind("CTRL + " .. mainMod .. " + Q", hl.dsp.exec_cmd("pidof hyprlock || hyprlock")) -- lock, same keys as the Mac
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + T", hl.dsp.layout("togglesplit"))    -- dwindle only
