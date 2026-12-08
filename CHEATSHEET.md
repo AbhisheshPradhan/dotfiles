@@ -70,3 +70,14 @@ Prefix is **Ctrl+Space**: press it, let go, then the key.
 | **Ctrl+R**    | Search old commands           |
 | `z name`      | Jump to a folder you've used  |
 | `fgrep text`  | Search inside files           |
+
+## PDFs and images (Linux)
+
+**Ctrl+F** → Enter on a PDF opens zathura; on an image, imv.
+
+| zathura                | imv                    |
+| ---------------------- | ---------------------- |
+| `j` / `k` scroll       | `←` / `→` next / previous |
+| `gg` / `G` first / last page | `+` / `-` zoom   |
+| `/text`, `n` search    | `q` quit               |
+| `q` quit               |                        |

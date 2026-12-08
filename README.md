@@ -128,6 +128,8 @@ Caps Lock is Escape. Alt and Super are swapped, so **Super is the key next to Sp
 
 **Waybar** (top bar): white text on dark pills; the current workspace is teal. It reloads by itself when you save `waybar/style.css`; after changing `config.jsonc`, run `pkill -SIGUSR2 waybar`.
 
+**PDFs and images** open in [zathura](https://pwmt.org/projects/zathura/) (vim keys) and [imv](https://sr.ht/~exec64/imv/); `install.sh` sets them as the defaults.
+
 **Monitors** run at their highest refresh rate (`mode = "highrr"`), and the login screen matches it.
 
 

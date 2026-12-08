@@ -94,7 +94,13 @@ install_desktop() {
   info "Installing the Hyprland desktop with pacman"
   $SUDO pacman -S --needed --noconfirm hyprland hyprlock hypridle hyprpolkitagent waybar rofi \
     ghostty playerctl xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm xorg-server \
-    xorg-xrandr imagemagick ttf-jetbrains-mono-nerd
+    xorg-xrandr imagemagick ttf-jetbrains-mono-nerd zathura zathura-pdf-mupdf imv
+
+  # Open PDFs in zathura and images in imv (Ctrl+F, `open`, file managers)
+  if have xdg-mime; then
+    xdg-mime default org.pwmt.zathura.desktop application/pdf
+    xdg-mime default imv.desktop image/png image/jpeg image/gif image/webp image/bmp image/tiff
+  fi
 
   # Turn on SDDM only if no other login screen (gdm, greetd...) is enabled, and only if asked
   if systemctl is-enabled display-manager.service >/dev/null 2>&1; then
