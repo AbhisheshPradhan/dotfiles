@@ -15,6 +15,7 @@
 #    4. Offers to make zsh your login shell
 #    5. Links VS Code, Ghostty and neovim tmux config, and installs VS Code extensions
 #       (install the apps yourself; missing apps/files are skipped)
+#    6. Adds the repo's gitconfig (aliases) to ~/.gitconfig with include.path
 #
 #  Config files are symlinked, so keep this folder: edits you make to them
 #  land in the repo, ready to commit and push.
@@ -228,6 +229,19 @@ link_app_configs() {
   fi
 }
 
+# git aliases: included from ~/.gitconfig (not linked over it, so your name and
+# email stay)
+include_gitconfig() {
+  have git || return 0
+  local inc="$DOTFILES_DIR/gitconfig"
+  if git config --global --get-all include.path 2>/dev/null | grep -qxF "$inc"; then
+    info "~/.gitconfig already includes $inc"
+  else
+    git config --global --add include.path "$inc"
+    info "Added $inc to ~/.gitconfig"
+  fi
+}
+
 # -----------------------------------------------------------------------------
 # 6. Login screen (SDDM + hypr-lock theme), Linux only, if SDDM is installed
 # -----------------------------------------------------------------------------
@@ -262,6 +276,7 @@ main() {
   link_file "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
   set_default_shell
   link_app_configs
+  include_gitconfig
   setup_login_screen
 
   echo
