@@ -8,7 +8,8 @@
 #
 #  What it does (you can safely run it more than once):
 #    1. Installs zsh, fzf, zoxide, ripgrep, bat, neovim tmux (apt / dnf / pacman / zypper / brew)
-#       and the JetBrains Mono font
+#       and the JetBrains Mono font; on Arch, also the Hyprland desktop (and asks
+#       before enabling SDDM)
 #    2. Fixes distro quirks (batcat -> bat, fzf too old for `fzf --zsh`)
 #    3. Backs up any existing ~/.zshrc and symlinks ~/.dotfiles/zshrc in its place
 #    4. Offers to make zsh your login shell
@@ -84,6 +85,26 @@ install_fonts() {
       fi ;;
   esac || true
   (( ok )) || warn "Could not install JetBrains Mono; get it from https://www.jetbrains.com/lp/mono/"
+}
+
+# Programs the Hyprland, lock, idle, bar and login configs need. Arch (pacman) only.
+install_desktop() {
+  [[ "$(uname -s)" == Linux ]] && have pacman || return 0
+  info "Installing the Hyprland desktop with pacman"
+  $SUDO pacman -S --needed --noconfirm hyprland hyprlock hypridle hyprpolkitagent waybar rofi \
+    ghostty playerctl xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm xorg-server \
+    xorg-xrandr imagemagick
+
+  # Turn on SDDM only if no other login screen (gdm, greetd...) is enabled, and only if asked
+  if systemctl is-enabled display-manager.service >/dev/null 2>&1; then
+    info "A display manager is already enabled; leaving it alone"
+  else
+    local reply
+    read -rp "Enable SDDM as your login screen? [y/N] " reply
+    if [[ "$reply" == [yY]* ]]; then
+      $SUDO systemctl enable sddm.service
+    fi
+  fi
 }
 
 # -----------------------------------------------------------------------------
@@ -236,6 +257,7 @@ main() {
 
   install_packages
   install_fonts
+  install_desktop
   fix_quirks
   link_file "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
   set_default_shell
