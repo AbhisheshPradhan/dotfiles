@@ -1,0 +1,6 @@
+# imv: the image viewer. Browse wallpapers with `imv ~/Pictures/Wallpapers`;
+# Enter sets the one you're looking at (scripts/wallpaper.sh).
+# These binds add to imv's defaults.
+
+[binds]
+<Return> = exec ~/.dotfiles/scripts/wallpaper.sh "$imv_current_file"
