@@ -266,6 +266,7 @@ setup_login_screen() {
   # Login screen wallpaper: SDDM can't read your home folder, so scripts/wallpaper.sh
   # keeps a blurred copy in this folder, which belongs to you (no sudo when you change it)
   $SUDO install -d -o "$USER" -g "$(id -gn)" -m 755 /usr/share/backgrounds/dotfiles
+  mkdir -p "$HOME/Pictures/Wallpapers"   # your wallpaper collection (Super+W), kept out of git
   # Per-machine Hyprland settings file (not in git), from the example
   mkdir -p "$HOME/.config/hypr"
   [[ -e "$HOME/.config/hypr/machine.lua" ]] || cp "$DOTFILES_DIR/hypr/machine.example.lua" "$HOME/.config/hypr/machine.lua"
