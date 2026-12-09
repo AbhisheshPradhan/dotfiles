@@ -6,7 +6,8 @@
 #   wallpaper next       the next image in the folder
 #   wallpaper init       make sure one is set (run at login and by install.sh)
 #
-# Add images by dropping them in ~/.dotfiles/wallpapers (png, jpg, webp).
+# Add images by dropping them in ~/Pictures/Wallpapers (png, jpg, webp). The default
+# wallpaper in ~/.dotfiles/wallpapers is always in the list too, so a new machine has one.
 #
 # How it fits together:
 #   - The chosen image is saved as `$wallpaper = <path>` in ~/.cache/wallpaper/current.conf.
@@ -16,7 +17,8 @@
 #     /usr/share/backgrounds/dotfiles/, a folder install.sh makes and gives to you.
 set -euo pipefail
 
-DIR="${WALLPAPER_DIR:-$HOME/.dotfiles/wallpapers}"
+DIR="${WALLPAPER_DIR:-$HOME/Pictures/Wallpapers}"     # your collection (not in git)
+DEFAULT_DIR="$(cd "$(dirname "$(realpath "$0")")/.." && pwd)/wallpapers"   # the repo's default
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper"
 STATE="$CACHE/current.conf"
 THUMBS="$CACHE/thumbs"
@@ -28,8 +30,12 @@ mkdir -p "$CACHE" "$THUMBS"
 have() { command -v "$1" >/dev/null 2>&1; }
 
 images() {
-  find "$DIR" -maxdepth 1 -type f \
-    \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) | sort
+  local d
+  for d in "$DIR" "$DEFAULT_DIR"; do
+    [[ -d $d ]] || continue
+    find "$d" -maxdepth 1 -type f \
+      \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) | sort
+  done
 }
 
 current() { [[ -f $STATE ]] && sed -n 's/^\$wallpaper = //p' "$STATE"; }
@@ -69,19 +75,21 @@ thumb() {
 }
 
 pick() {
-  local cur img name t choice
+  local all cur img name t i
+  mapfile -t all < <(images)
+  (( ${#all[@]} )) || { echo "No images in $DIR" >&2; exit 1; }
   cur="$(current || true)"
-  choice="$(
-    images | while IFS= read -r img; do
+  i="$(
+    for img in "${all[@]}"; do
       name="$(basename "$img")"
       t="$(thumb "$img" || true)"
       [[ $img == "$cur" ]] && name="$name  (current)"
       printf '%s\0icon\x1f%s\n' "$name" "${t:-$img}"
-    done | rofi -dmenu -i -show-icons -p Wallpaper \
+    done | rofi -dmenu -i -show-icons -format i -p Wallpaper \
       -theme-str 'element-icon { size: 5em; } listview { lines: 5; } window { width: 640px; }'
   )" || exit 0   # Esc closes rofi without changing anything
-  [[ -n $choice ]] || exit 0
-  set_wallpaper "$DIR/${choice%  (current)}"
+  [[ $i =~ ^[0-9]+$ ]] || exit 0
+  set_wallpaper "${all[i]}"
 }
 
 next() {
@@ -96,12 +104,12 @@ next() {
 }
 
 init() {
-  local cur first
+  local cur all
   cur="$(current || true)"
   if [[ -z $cur || ! -f $cur ]]; then
-    first="$(images | head -n 1)"
-    [[ -n $first ]] || { echo "No images in $DIR" >&2; exit 1; }
-    set_wallpaper "$first"
+    mapfile -t all < <(images)   # (not `| head`: that ends the pipe early and trips pipefail)
+    (( ${#all[@]} )) || { echo "No images in $DIR or $DEFAULT_DIR" >&2; exit 1; }
+    set_wallpaper "${all[0]}"
   elif [[ ! -f $LOGIN ]]; then
     login_copy "$cur"
   fi
@@ -111,7 +119,7 @@ case "${1:-pick}" in
   pick)    pick ;;
   next)    next ;;
   init)    init ;;
-  -h|--help) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//' ;;
+  -h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//' ;;
   *)       set_wallpaper "$1" ;;
 esac
 

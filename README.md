@@ -127,7 +127,7 @@ Caps Lock is Escape. Alt and Super are swapped, so **Super is the key next to Sp
 
 **Login screen** (SDDM, `hypr-lock` theme): made to match the lock screen, with Restart and Shut down at the bottom right. It also unlocks your password vault (gnome-keyring). The first login picks the user who ran `install.sh`; after that, SDDM remembers the last user. Preview it without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/hypr-lock`.
 
-**Wallpaper**: press **Super+W** to pick one from `wallpapers/` (with previews). The desktop changes straight away, and the lock and login screens follow. To add one, drop an image (png, jpg or webp) into `wallpapers/`. From a terminal: `wallpaper <image>` or `wallpaper next`.
+**Wallpaper**: press **Super+W** to pick one (with previews). The desktop changes straight away, and the lock and login screens follow. To add one, drop an image (png, jpg or webp) into `~/Pictures/Wallpapers`; it's outside this repo so big images don't bloat git. The default in `wallpapers/` is always in the list too. From a terminal: `wallpaper <image>` or `wallpaper next`.
 
 **Waybar** (top bar): white text on dark pills; the current workspace is teal. It reloads by itself when you save `waybar/style.css`; after changing `config.jsonc`, run `pkill -SIGUSR2 waybar`.
 
@@ -165,7 +165,7 @@ On Linux, Hyprland settings for one machine go in `~/.config/hypr/machine.lua` (
 | `scripts/wallpaper.sh`   | Wallpaper picker, Super+W (linked to `~/.local/bin/wallpaper`)                   |
 | `hypr/machine.example.lua` | Format for `~/.config/hypr/machine.lua` (per-machine Hyprland settings)        |
 | `sddm/`                  | Login screen theme, refresh-rate script and SDDM settings (installed by the script) |
-| `wallpapers/`            | Wallpapers to pick from with Super+W (desktop, lock and login screens)           |
+| `wallpapers/`            | Default wallpaper; your others go in `~/Pictures/Wallpapers` (Super+W)           |
 | `rofi/config.rasi`       | App launcher, Linux only (linked to `~/.config/rofi/config.rasi`)                |
 | `waybar/`                | Status bar, Linux only (linked to `~/.config/waybar`)                            |
 | `vscode/`                | VS Code `settings.json` and `extensions.txt` (installed by the script)           |
