@@ -43,7 +43,8 @@ local menu        = "rofi -show drun -show-icons -display-drun Apps"
   hl.exec_cmd("waybar")
   hl.exec_cmd("hypridle")                           -- idle lock + screen off (hypr/hypridle.conf)
   hl.exec_cmd("systemctl --user start hyprpolkitagent") -- password prompts for apps (GNOME used to do this)
-  hl.exec_cmd("~/.dotfiles/scripts/wallpaper.sh init; hyprpaper") -- desktop wallpaper (hypr/hyprpaper.conf)
+  hl.exec_cmd("awww-daemon")                        -- desktop wallpaper; restores the last one
+  hl.exec_cmd("~/.dotfiles/scripts/wallpaper.sh init") -- lock/login screens match it (scripts/wallpaper.sh)
 end)
 
 
@@ -169,8 +170,8 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = 0,    -- no built-in wallpaper: hyprpaper draws ours (Super+W to change)
-        disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
+        force_default_wallpaper = 0,    -- no built-in wallpaper: awww draws ours (`wallpaper <image>`)
+        disable_hyprland_logo   = true,  -- plain black behind the wallpaper, so nothing else flashes up
     },
 })
 
@@ -228,7 +229,6 @@ hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.dotfiles/scripts/wallpaper.sh pick")) -- pick a wallpaper
 hl.bind("CTRL + " .. mainMod .. " + Q", hl.dsp.exec_cmd("pidof hyprlock || hyprlock")) -- lock, same keys as the Mac
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
