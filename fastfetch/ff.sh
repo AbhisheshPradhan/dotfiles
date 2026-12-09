@@ -7,7 +7,7 @@ grad=("0;245;255" "0;206;255" "0;168;255" "0;129;255" "0;90;255" "35;82;255" "70
 speed=0.03      # seconds per frame
 pause=1.5       # seconds between sweeps in loop mode
 
-mapfile -t art < "$dir/bird.txt"
+mapfile -t art < "$dir/logo_plain.txt"
 n=${#art[@]}
 
 # Build one frame with the glow band centred on row $1, then move back to the top
@@ -33,7 +33,7 @@ sweep() {
 }
 
 run_fastfetch() {
-  fastfetch --pipe false --logo "$dir/bird_ff.txt" --logo-type file \
+  fastfetch --pipe false --logo "$dir/logo.txt" --logo-type file \
     --logo-color-1 "${grad[0]}" --logo-color-2 "${grad[1]}" --logo-color-3 "${grad[2]}" \
     --logo-color-4 "${grad[3]}" --logo-color-5 "${grad[4]}" --logo-color-6 "${grad[5]}" \
     --logo-color-7 "${grad[6]}" --logo-color-8 "${grad[7]}" --logo-color-9 "${grad[8]}"
