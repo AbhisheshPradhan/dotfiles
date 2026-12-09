@@ -117,6 +117,7 @@ Caps Lock is Escape. Alt and Super are swapped, so **Super is the key next to Sp
 | **Super+Shift+h/j/k/l**     | Swap window                           |
 | **Super+T**                 | Flip split direction                  |
 | **Super+V**                 | Float / unfloat window                |
+| **Super+W**                 | Pick a wallpaper                      |
 | **F1–F4**                   | Switch workspace                      |
 | **Super+Shift+1–4**         | Move window to workspace              |
 | **Super+1–9**               | Sends Alt+1–9 to the app (tab switch) |
@@ -125,6 +126,8 @@ Caps Lock is Escape. Alt and Super are swapped, so **Super is the key next to Sp
 **Lock screen** (hyprlock): the wallpaper, blurred, behind a white clock and date, with a teal password box. The box goes white while it checks, red on a wrong password and amber when Caps Lock is on. hypridle locks after 10 minutes idle and turns the screen off a minute later. Arch locks you out for 10 minutes after 3 wrong passwords; `sudo faillock --user $USER --reset` clears it (works over SSH).
 
 **Login screen** (SDDM, `hypr-lock` theme): made to match the lock screen, with Restart and Shut down at the bottom right. It also unlocks your password vault (gnome-keyring). The first login picks the user who ran `install.sh`; after that, SDDM remembers the last user. Preview it without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/hypr-lock`.
+
+**Wallpaper**: press **Super+W** to pick one from `wallpapers/` (with previews). The desktop changes straight away, and the lock and login screens follow. To add one, drop an image (png, jpg or webp) into `wallpapers/`. From a terminal: `wallpaper <image>` or `wallpaper next`.
 
 **Waybar** (top bar): white text on dark pills; the current workspace is teal. It reloads by itself when you save `waybar/style.css`; after changing `config.jsonc`, run `pkill -SIGUSR2 waybar`.
 
@@ -158,9 +161,11 @@ On Linux, Hyprland settings for one machine go in `~/.config/hypr/machine.lua` (
 | `hypr/hyprland.lua`      | Hyprland config, Linux only (linked to `~/.config/hypr/hyprland.lua`)            |
 | `hypr/hyprlock.conf`     | Lock screen (linked to `~/.config/hypr/hyprlock.conf`)                           |
 | `hypr/hypridle.conf`     | Idle lock and screen-off timers (linked to `~/.config/hypr/hypridle.conf`)       |
+| `hypr/hyprpaper.conf`    | Desktop wallpaper (linked to `~/.config/hypr/hyprpaper.conf`)                    |
+| `scripts/wallpaper.sh`   | Wallpaper picker, Super+W (linked to `~/.local/bin/wallpaper`)                   |
 | `hypr/machine.example.lua` | Format for `~/.config/hypr/machine.lua` (per-machine Hyprland settings)        |
 | `sddm/`                  | Login screen theme, refresh-rate script and SDDM settings (installed by the script) |
-| `wallpapers/`            | Wallpaper used by the lock and login screens                                     |
+| `wallpapers/`            | Wallpapers to pick from with Super+W (desktop, lock and login screens)           |
 | `rofi/config.rasi`       | App launcher, Linux only (linked to `~/.config/rofi/config.rasi`)                |
 | `waybar/`                | Status bar, Linux only (linked to `~/.config/waybar`)                            |
 | `vscode/`                | VS Code `settings.json` and `extensions.txt` (installed by the script)           |
