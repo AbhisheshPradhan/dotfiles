@@ -44,7 +44,6 @@ local menu        = "rofi -show drun -show-icons -display-drun Apps"
   hl.exec_cmd("hypridle")                           -- idle lock + screen off (hypr/hypridle.conf)
   hl.exec_cmd("systemctl --user start hyprpolkitagent") -- password prompts for apps (GNOME used to do this)
   hl.exec_cmd("~/.dotfiles/scripts/wallpaper.sh init; hyprpaper") -- desktop wallpaper (hypr/hyprpaper.conf)
-  hl.exec_cmd("ghostty")
 end)
 
 
