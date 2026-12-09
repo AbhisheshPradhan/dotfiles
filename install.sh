@@ -92,7 +92,7 @@ install_fonts() {
 install_desktop() {
   [[ "$(uname -s)" == Linux ]] && have pacman || return 0
   info "Installing the Hyprland desktop with pacman"
-  $SUDO pacman -S --needed --noconfirm hyprland hyprlock hypridle hyprpolkitagent waybar rofi \
+  $SUDO pacman -S --needed --noconfirm hyprland hyprlock hypridle hyprpaper hyprpolkitagent waybar rofi \
     ghostty playerctl xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm xorg-server \
     xorg-xrandr imagemagick ttf-jetbrains-mono-nerd zathura zathura-pdf-mupdf imv
 
@@ -202,6 +202,8 @@ link_app_configs() {
     link_config hypr/hyprland.lua "$HOME/.config/hypr/hyprland.lua"
     link_config hypr/hyprlock.conf "$HOME/.config/hypr/hyprlock.conf"
     link_config hypr/hypridle.conf "$HOME/.config/hypr/hypridle.conf"
+    link_config hypr/hyprpaper.conf "$HOME/.config/hypr/hyprpaper.conf"
+    link_config scripts/wallpaper.sh "$LOCAL_BIN/wallpaper"
     link_config rofi/config.rasi  "$HOME/.config/rofi/config.rasi"
     link_config waybar            "$HOME/.config/waybar"
   fi		
@@ -261,11 +263,9 @@ setup_login_screen() {
   $SUDO install -Dm755 "$DOTFILES_DIR/sddm/Xsetup" /usr/local/share/sddm/Xsetup
   $SUDO install -Dm644 "$DOTFILES_DIR/sddm/sddm.conf.d/hypr-lock.conf" /etc/sddm.conf.d/hypr-lock.conf
   have xrandr || warn "xrandr missing: install xorg-xrandr for the login screen refresh rate"
-  # Blurred, dimmed wallpaper for the login screen (it can't read your home folder)
-  if [[ ! -f /usr/share/backgrounds/wall2-login.jpg ]] && have magick; then
-    $SUDO magick "$DOTFILES_DIR/wallpapers/wall2.png" -resize 2560x -blur 0x8 -evaluate multiply 0.6 \
-      -brightness-contrast 0x-10 -quality 92 /usr/share/backgrounds/wall2-login.jpg
-  fi
+  # Login screen wallpaper: SDDM can't read your home folder, so scripts/wallpaper.sh
+  # keeps a blurred copy in this folder, which belongs to you (no sudo when you change it)
+  $SUDO install -d -o "$USER" -g "$(id -gn)" -m 755 /usr/share/backgrounds/dotfiles
   # Per-machine Hyprland settings file (not in git), from the example
   mkdir -p "$HOME/.config/hypr"
   [[ -e "$HOME/.config/hypr/machine.lua" ]] || cp "$DOTFILES_DIR/hypr/machine.example.lua" "$HOME/.config/hypr/machine.lua"
@@ -284,6 +284,10 @@ main() {
   link_app_configs
   include_gitconfig
   setup_login_screen
+  # Pick a wallpaper if none is set yet, and make the login screen's copy
+  if [[ "$(uname -s)" == Linux ]] && have hyprpaper; then
+    "$DOTFILES_DIR/scripts/wallpaper.sh" init || warn "Could not set a wallpaper: add images to wallpapers/"
+  fi
 
   echo
   info "Done. Start a new terminal, or run:  exec zsh"
