@@ -1077,4 +1077,12 @@ end
 -- vim: ts=2 sts=2 sw=2 et
 --
 
-vim.cmd.colorscheme 'aura-spirit'
+-- Remember the last colorscheme picked (with <leader>st or :colorscheme)
+local theme_file = vim.fn.stdpath 'state' .. '/colorscheme'
+local ok, saved = pcall(vim.fn.readfile, theme_file)
+local theme = ok and saved[1] or 'aura-spirit'
+if not pcall(vim.cmd.colorscheme, theme) then vim.cmd.colorscheme 'aura-spirit' end
+
+vim.api.nvim_create_autocmd('ColorScheme', {
+  callback = function(ev) vim.fn.writefile({ ev.match }, theme_file) end,
+})
