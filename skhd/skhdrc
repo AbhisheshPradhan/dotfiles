@@ -1,0 +1,66 @@
+# ~/.config/skhd/skhdrc
+# Keybinds from hypr/hyprland.lua, mapped to macOS.
+#
+# Your Linux SUPER is the physical Alt key (altwin:swap), which sits where
+# Cmd sits on a Mac. So the "Mac-like" binds you built on Linux are already
+# native here and need nothing:
+#   cmd+space   launcher (Spotlight / Raycast)     <- SUPER+SPACE
+#   cmd+1..9    switch app tabs                    <- SUPER+1..9 (sent ALT+N)
+#   ctrl+cmd+q  lock screen                        <- CTRL+SUPER+Q
+#   cmd+q / cmd+w  quit app / close window         <- SUPER+Q
+#   media / volume / brightness keys               <- XF86 binds
+#
+# The tiling binds go on ALT (option) instead of CMD, because cmd+h/j/k/l,
+# cmd+v, cmd+s, cmd+t, cmd+p are core macOS/app shortcuts.
+
+# --- Apps --------------------------------------------------------------------
+cmd - return  : open -na Ghostty.app          # SUPER+RETURN terminal
+cmd - e       : open ~                         # SUPER+E file manager (Finder)
+alt - m       : osascript -e 'tell app "loginwindow" to «event aevtrsdn»'  # SUPER+M shutdown dialog
+
+# --- Window state ------------------------------------------------------------
+alt - v       : yabai -m window --toggle float --grid 6:6:1:1:4:4   # SUPER+V float (centred)
+alt - t       : yabai -m window --toggle split                       # SUPER+T togglesplit
+alt - f       : yabai -m window --toggle zoom-fullscreen             # (no Hyprland pseudo; this is a handy extra)
+alt - q       : yabai -m window --close                              # close window only, if you prefer this to cmd+w
+
+# --- Focus: SUPER+H/J/K/L ----------------------------------------------------
+alt - h       : yabai -m window --focus west
+alt - j       : yabai -m window --focus south
+alt - k       : yabai -m window --focus north
+alt - l       : yabai -m window --focus east
+
+# --- Swap: SUPER+SHIFT+H/J/K/L -----------------------------------------------
+shift + alt - h : yabai -m window --swap west
+shift + alt - j : yabai -m window --swap south
+shift + alt - k : yabai -m window --swap north
+shift + alt - l : yabai -m window --swap east
+
+# --- Workspaces: F1-F4 focus, SUPER+SHIFT+1-4 move ---------------------------
+# Needs "Use F1, F2, etc. keys as standard function keys" ON in
+# System Settings > Keyboard, otherwise these are brightness/Mission Control.
+# Without the scripting addition yabai can only switch to a desktop that has a window on it.
+# delete these four lines and set F1-F4 under System Settings > Keyboard >
+# Keyboard Shortcuts > Mission Control > "Switch to Desktop 1..4" instead.
+# f1 : yabai -m space --focus 1   (macOS shortcut handles this: works on empty desktops)
+# f2 : yabai -m space --focus 2   (macOS shortcut handles this: works on empty desktops)
+# f3 : yabai -m space --focus 3   (macOS shortcut handles this: works on empty desktops)
+# f4 : yabai -m space --focus 4   (macOS shortcut handles this: works on empty desktops)
+
+shift + alt - 1 : yabai -m window --space 1
+shift + alt - 2 : yabai -m window --space 2
+shift + alt - 3 : yabai -m window --space 3
+shift + alt - 4 : yabai -m window --space 4
+
+# --- "magic" scratchpad: SUPER+S toggle, SUPER+SHIFT+S send [SA] ------------
+alt - s         : yabai -m window --toggle magic || true
+shift + alt - s : yabai -m window --scratchpad magic
+
+# --- Resize from keyboard (Hyprland only had mouse resize; optional) ---------
+ctrl + alt - h : yabai -m window --resize left:-40:0  || yabai -m window --resize right:-40:0
+ctrl + alt - l : yabai -m window --resize right:40:0  || yabai -m window --resize left:40:0
+ctrl + alt - k : yabai -m window --resize top:0:-40   || yabai -m window --resize bottom:0:-40
+ctrl + alt - j : yabai -m window --resize bottom:0:40 || yabai -m window --resize top:0:40
+
+# --- Reload ------------------------------------------------------------------
+shift + alt - r : yabai --restart-service

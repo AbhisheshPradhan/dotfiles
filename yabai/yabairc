@@ -1,0 +1,54 @@
+#!/usr/bin/env sh
+# ~/.config/yabai/yabairc
+# macOS port of hypr/hyprland.lua (dwindle, gaps 5/20, focus follows mouse)
+
+# --- Scripting addition (only if SIP is partially disabled) -----------------
+# Needed for: animations, shadows, scratchpad, reliable space switching.
+# Leave these commented while SIP is on; uncomment after partially disabling it
+# and adding the sudoers entry.
+# yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
+# sudo yabai --load-sa
+
+# --- Layout: dwindle ~= bsp -------------------------------------------------
+yabai -m config layout                bsp
+yabai -m config window_placement      second_child   # new window splits focused one, like dwindle
+yabai -m config split_ratio           0.5
+yabai -m config auto_balance          off            # keep manual splits (preserve_split)
+
+# --- Gaps: tighter than Hyprland (5/20): gap 10 (min 8 so two 4px borders never overlap)
+yabai -m config window_gap            10
+yabai -m config top_padding           8
+yabai -m config bottom_padding        8
+yabai -m config left_padding          8
+yabai -m config right_padding         8
+
+# If you add SketchyBar (Waybar replacement), reserve room for it:
+# yabai -m config external_bar        all:32:0
+
+# --- Look --------------------------------------------------------------------
+yabai -m config window_shadow         on       # [SA]
+yabai -m config window_opacity        off      # Hyprland opacity is 1.0/1.0 anyway
+yabai -m config window_animation_duration 0.2  # [SA] + Screen Recording permission
+# Borders are drawn by JankyBorders (see bordersrc); rounding/blur aren't possible.
+
+# --- Input: follow_mouse=1, SUPER+drag move / SUPER+right-drag resize -------
+yabai -m config focus_follows_mouse   off
+yabai -m config mouse_follows_focus   off
+yabai -m config mouse_modifier        alt
+yabai -m config mouse_action1         move
+yabai -m config mouse_action2         resize
+yabai -m config mouse_drop_action     swap
+
+# --- Window rules ------------------------------------------------------------
+# Float the usual macOS utility windows instead of tiling them
+yabai -m rule --add app="^(System Settings|System Information|Calculator|Archive Utility|Raycast|Activity Monitor)$" manage=off
+yabai -m rule --add app="^Finder$" title="(Copy|Move|Connect|Info|Pref)" manage=off
+yabai -m rule --add title="(Preferences|Settings)$" manage=off
+
+# "magic" scratchpad equivalent [SA]: any window you send there with
+# alt+shift+s gets this label; alt+s shows/hides it (see skhdrc).
+# You can also pin an app to it permanently, e.g.:
+# yabai -m rule --add app="^Notes$" scratchpad=magic grid=6:6:1:1:4:4
+
+yabai -m rule --apply
+echo "yabai configuration loaded"

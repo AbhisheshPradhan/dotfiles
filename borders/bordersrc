@@ -1,0 +1,14 @@
+#!/bin/bash
+# ~/.config/borders/bordersrc  (JankyBorders)
+# Hyprland: col.active_border rgba(1ae5ccee), col.inactive_border rgba(595959aa), border_size 2 (bumped to 3 on macOS)
+# Hyprland writes RRGGBBAA; JankyBorders wants 0xAARRGGBB.
+
+options=(
+  style=round
+  width=4.0
+  hidpi=on
+  active_color=0xee1ae5cc
+  inactive_color=0xaa595959
+)
+
+borders "${options[@]}"
